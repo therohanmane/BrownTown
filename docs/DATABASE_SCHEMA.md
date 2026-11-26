@@ -48,7 +48,7 @@ never stored**. Rows older than two windows are pruned by the cron job.
 - Archived records stay until an admin deletes them, unless `ARCHIVE_RETENTION_DAYS` is set.
 - **The retention period must be agreed with the client** and stated in the privacy notice.
 
-## Backup and restore (summary; full runbook in `BACKUP_AND_RECOVERY.md`, to be written in the deployment phase)
+## Backup and restore (summary; full runbook in `OPERATIONS.md` §6)
 - D1 **Time Travel** can restore the database to any minute in the retention window
   (`npx wrangler d1 time-travel restore …`). Check the current window for your plan in the Cloudflare docs.
 - Independent copy: `npx wrangler d1 export inbrowntown-prod --env production --remote --output backup.sql`

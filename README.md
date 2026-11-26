@@ -1,200 +1,85 @@
-# INBrownTown — website
+# INBrownTown — website (2.0)
 
-**Real stories from Maharashtra. Real reach for brands.**
-*Where every story has a voice.*
+Official website of **INBrownTown** — *Real Stories. Real Reach.* — a Maharashtra community
+media network led by journalist Ayesha Sayyad: ground interviews and community stories in
+Marathi, Hindi and English, plus clearly labelled promotion for local businesses.
+Built and maintained by PaviqLabs.
 
-Official website for INBrownTown, the Maharashtra community media network founded by
-journalist Ayesha Sayyad. Built by PaviqLabs.
+- **Website:** Astro 7 static site on Cloudflare Pages, six page types × three languages (`/mr/`, `/hi/`, `/en/`).
+- **Enquiries:** Cloudflare Worker + D1 database; email notification through an outbox with retries.
+- **Admin:** enquiry dashboard on the Worker, protected by Cloudflare Access and re-verified in code.
 
-> **Status: ready for client review, not launched.** The site has not been deployed
-> to a production domain, and enquiry delivery needs owner-supplied credentials.
-> See [docs/CLIENT-APPROVALS.md](docs/CLIENT-APPROVALS.md) before going live.
-
-The site serves two audiences and keeps them visibly separate:
-
-* **Journalism and community** — ground interviews, community stories, civic
-  explainers and leadership conversations from the YouTube channel.
-* **Business promotion** — digital campaigns, creatives, local business
-  spotlights and media partnerships. Paid work is always labelled
-  *Paid partnership* and never presented as reporting.
-
----
-
-## Stack
-
-| | Version |
-| --- | --- |
-| Node.js | ≥ 20.19 (developed on 24.18) |
-| Vite | 8.3.5 (dev server + build; the only dev dependency) |
-| three | 0.186.1 (hero scene; lazily loaded) |
-| Fonts | Self-hosted via Fontsource: Inter, Noto Sans Devanagari, Source Serif 4, Noto Serif Devanagari (variable) |
-| Runtime | Plain HTML, CSS and ES modules — no UI framework |
-| Backend | One Vercel serverless function: `api/enquiry.js` |
-
-## Commands
-
+## Quick start
+Requires Node ≥ 22.13.
 ```bash
-npm ci                 # install exact locked versions
-npm run dev            # http://localhost:5173 — includes /api/enquiry
-npm test               # server-side enquiry tests (node:test, no extra deps)
-npm run build          # production build → dist/
-npm run preview        # serve dist/ at http://localhost:4173 with the production
-                       # security headers from vercel.json, plus /api/enquiry
-npm run check          # test + build
+npm ci
+npm run dev            # site at http://localhost:4321/mr/  (form needs the API → see below)
+npm run check          # unit + localization tests, production build, build-output tests
 ```
 
-Optional, with a YouTube Data API key in `.env`:
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Astro dev server |
+| `npm run build` | Production build → `dist/` (+ `_headers`, `robots.txt`, sitemap when `PUBLIC_SITE_URL` is set) |
+| `npm run preview` | Serve `dist/` like Cloudflare Pages; `API_ORIGIN=http://localhost:8787` to forward `/api/*` |
+| `npm test` | Validation, localization completeness, Worker/D1 API, admin auth/authorization |
+| `npm run check` | `npm test` + build + `tests/build/` |
+| `npm run e2e` | Real Cloudflare runtime locally: Pages + Function + service binding + Worker + local D1 |
+| `npm run test:browser` | Playwright + axe-core: admin dashboard and every public page in 3 languages |
+| `npm run admin:preview` | Admin dashboard with demo data at http://localhost:8788/admin/ |
+| `npm run content:review` | Regenerate `docs/CONTENT_REVIEW.md` for the client |
 
+Browser tests need Chrome: `npx playwright install chromium`, or set `CHROME_PATH`.
+
+### Run the whole stack locally
 ```bash
-node scripts/sync-youtube-meta.mjs   # writes real durations + publish dates to src/data/video-meta.json
+npm run build
+cd worker && npx wrangler d1 migrations apply inbrowntown-dev --local
+npx wrangler dev --port 8787 --var ALLOWED_ORIGINS:http://localhost:8788     # terminal 1
+cd .. && npx wrangler pages dev dist --port 8788 --inspector-port 9231       # terminal 2
+# → http://localhost:8788/mr/contact/   (or simply: npm run e2e)
 ```
 
 ## Project layout
-
 ```
-index.html                 Home page. All core copy and CTAs are real HTML (Marathi by
-                           default) with data-i18n keys; JS swaps the language in place.
-privacy.html               Privacy notice (draft, English).
-api/enquiry.js             Vercel function → server/enquiry-core.js
-server/enquiry-core.js     Validation, spam checks, rate limit, delivery (Resend / webhook)
-src/main.js                Entry: fonts, styles, module init
-src/i18n/strings.js        UI strings — mr, hi, en
-src/i18n/index.js          t(), pick(), Devanagari numerals, setLang()
-src/data/videos.js         30 verified videos (IDs + original titles), featured list
-src/data/video-meta.json   Durations / dates from the sync script (empty until run)
-src/data/site.js           Social links, contact, stats, hubs, services, principles,
-                           founder, case studies — each with a verification flag
-src/ui/*.js                header, theme, stories, modal, coverage, content, enquiry, reveal
-src/hero/index.js          Capability gate + lazy loader for the 3D scene
-src/hero/scene.js          Three.js scene
-src/styles/main.css        Design system and all section styles
-public/                    Static files copied as-is (favicon, media/)
-scripts/                   sync-youtube-meta.mjs
-tests/                     enquiry.test.js
-prototypes/                Old, never-loaded modules — not built or deployed (see its README)
-docs/AUDIT.md              Audit of the previous code and what changed
-docs/CLIENT-APPROVALS.md   Everything that still needs client confirmation
+src/pages/[lang]/        one template per page type (index, about, services, work, media, contact, privacy)
+src/pages/index.astro    / → saved language or /mr/;   src/pages/404.astro
+src/layouts/Base.astro   <head> SEO (title, description, canonical, hreflang, OG, JSON-LD), header, footer
+src/components/          Header, Footer, StoryCard, Catalogue, Coverage, ServiceTracks, Founder, EnquiryForm, …
+src/scripts/             browser JS: site (menu/theme), modal, catalogue, enquiry
+src/i18n/                strings.js (1.x), strings-v2.js (2.0: Marathi source, hi/en drafts), routes.js
+src/data/                site.js (facts with verification flags), videos.js, video-meta.json, privacy.js
+src/assets/media/        photos (optimised to AVIF/WebP at build)
+src/styles/              main.css (design system), fonts.css (self-hosted subsets)
+integrations/            build hook: _headers (CSP hashes), robots.txt, sitemap.xml
+functions/api/           Pages Function → Worker service binding (public routes only)
+worker/                  Cloudflare Worker: src/, migrations/ (D1), public/admin/ (dashboard)
+tests/                   unit + Worker tests, tests/build/ (dist checks), tests/browser/ (Playwright)
+scripts/                 preview server, local E2E, admin preview, YouTube metadata sync, content review
+docs/                    see below
 ```
 
-## Page structure
+## Content rules built into the code
+- Facts that are not confirmed (statistics, public email/phone, extra social accounts, case studies) are **hidden** until marked verified in `src/data/site.js`. Do not delete the guards.
+- Video titles are shown exactly as published on YouTube; translations appear only as a secondary line.
+- Paid work is always labelled **Paid partnership**; formal PR/media-relations services are not advertised.
+- New Hindi and English copy is a **draft for client review** (`docs/CONTENT_REVIEW.md`). The privacy notice is a draft pending legal review.
 
-1. **Hero** — eyebrow, two-line headline, brand line, summary, *Watch our stories* /
-   *Promote your business*, and a proof strip that only states facts the site itself
-   shows (30 stories, 6 hubs, 3 languages, platforms). Audience statistics appear
-   automatically once marked verified in `src/data/site.js`.
-2. **Stories from the ground** — one lead story + four featured, then the full
-   catalogue with topic filters and "show more" (8 at a time).
-3. **Where we report** — six hubs and a diagram projected from real latitude/longitude.
-4. **What INBrownTown does** — journalism track and paid-services track side by side.
-5. **Featured work** — honest empty state until approved case studies exist.
-6. **Founder** — portrait, quote, biography, field photos.
-7. **Principles** — five aims, with no claim of formal policies.
-8. **Partner with us** — three-step process and the enquiry form.
-9. **Footer** — navigation, verified social links, privacy notice.
+## Documentation
+| Document | For |
+|---|---|
+| `docs/IMPLEMENTATION_STATUS.md` | Where the project stands; decisions pending |
+| `docs/ARCHITECTURE.md` | How the pieces fit and why |
+| `docs/DEPLOYMENT.md` | Staging and production runbook, free-plan limits, DNS options, launch checklist |
+| `docs/OPERATIONS.md` | Health checks, troubleshooting, backup/restore, rollback, change workflow, roles |
+| `docs/ADMIN_GUIDE.md` | Client staff using the enquiry dashboard |
+| `docs/API_DOCUMENTATION.md`, `docs/DATABASE_SCHEMA.md` | API and D1 reference |
+| `docs/SECURITY.md`, `docs/ENVIRONMENT_VARIABLES.md` | Security model, configuration |
+| `docs/TESTING.md`, `docs/PERFORMANCE.md` | Test commands and recorded results |
+| `docs/CLIENT-APPROVALS.md`, `docs/CONTENT_REVIEW.md` | Items the client must confirm before launch |
+| `docs/APPROVED_BRIEF.md`, `docs/PROJECT_AUDIT.md` | Approved scope and the Phase 0 audit |
 
-## Content rules built into the data
-
-* Video titles are the original YouTube titles (verified via oEmbed on 24 Oct 2026).
-  Duration and date render only from `video-meta.json`; the "Newest first" sort
-  appears only when every video has a date.
-* Anything with `verified: false` / `null` in `src/data/site.js` is not rendered.
-* Case studies render only when `client.permission === true`; results only if supplied.
-* No view counts, popularity rankings, live counters or testimonials are shown.
-
-## Multilingual
-
-* Marathi (default), Hindi, English. Choice is saved in `localStorage`
-  (`inb_brand_lang`), applied before first paint by a tiny inline script, and
-  updates `<html lang>` and the document title.
-* Switching language updates text in place and keeps the reader's scroll position.
-* Marathi/Hindi use Devanagari numerals and taller line-heights so matras never clip.
-* Original video titles carry `lang="mr"` for correct screen-reader pronunciation.
-* Checked for horizontal overflow at 320, 375, 481, 768, 1024, 1280 and 1440 px in all three languages.
-
-## Three.js hero
-
-`src/hero/scene.js` draws a **broadcast-signal scene**: a lens (glass disc shader with
-faint aperture blades, tick ring, rotating orange arc) above a ground plane with six
-light nodes placed at the real relative positions of the coverage hubs. Signal trails
-rise from each hub into the lens; occasionally an orange pulse travels up one of them.
-
-* Procedural geometry and small custom shaders — no models, textures, lights,
-  shadows or post-processing. ~180 dust particles.
-* Pixel ratio capped at 1.75; `low-power` GPU preference.
-* Renders only while on screen (IntersectionObserver) and while the tab is visible.
-* ResizeObserver keeps the aspect correct; the camera pulls back on tall boxes.
-* Subtle pointer parallax only on fine-pointer devices; 1.8 s entrance.
-* Canvas is `aria-hidden`, `pointer-events: none`, never focusable.
-* All geometries/materials/listeners are disposed; WebGL context loss swaps back
-  to the static composition (tested).
-* Three.js is a separate chunk (~136 kB gzip) loaded when the hero is visible and
-  the browser is idle. It is never loaded when any of these apply — the static SVG
-  composition in `index.html` is shown instead:
-  `prefers-reduced-motion: reduce` · viewport < 768 px · Save-Data · ≤ 2 GB memory or
-  ≤ 2 cores · no WebGL.
-
-## Enquiry form → `/api/enquiry`
-
-```
-browser validation ─► POST /api/enquiry (JSON) ─► server validation ─► delivery ─► 200 {ok:true}
-                                                   honeypot + min fill time         │
-                                                   5 req / 10 min per IP             └─► success message
-```
-
-* Success is shown **only** after a 200 from the server. 400 → field errors;
-  429 → rate-limit message; 503 → "service not available" (no provider configured);
-  network/5xx → retry message. The visitor's input is never cleared on failure.
-* Nothing is written to `localStorage`. No secrets in frontend code.
-* Delivery is chosen by environment variables (see `.env.example`):
-  * **Resend** — `RESEND_API_KEY`, `ENQUIRY_FROM_EMAIL` (domain verified in Resend),
-    `ENQUIRY_TO_EMAIL` (comma-separated allowed). Reply-To is the visitor's email.
-  * **Webhook** — `ENQUIRY_WEBHOOK_URL` (+ optional `ENQUIRY_WEBHOOK_SECRET`, sent as
-    `X-Enquiry-Secret`). Receives `{ type: "partnership_enquiry", receivedAt, …fields }`.
-  * Neither set → 503. The site never pretends an enquiry was received.
-* Optional `ALLOWED_ORIGINS` rejects cross-origin posts.
-* The in-memory rate limit is per serverless instance. For a hard limit add a Vercel
-  Firewall rule on `/api/enquiry`.
-
-## Deploying to Vercel
-
-1. Import the repository. `vercel.json` sets framework `vite`, `npm ci`,
-   `npm run build`, output `dist`, and the function config.
-2. Add environment variables (Production + Preview): one delivery option, and
-   `VITE_SITE_URL` once the domain is confirmed (it is read at **build** time —
-   redeploy after changing it). Setting it adds canonical, `og:url`, absolute
-   `og:image`, JSON-LD `url` and `sitemap.xml`.
-3. Security headers (in `vercel.json`): strict CSP (`script-src 'self'` + the hash of
-   the inline theme script; frames only from `youtube-nocookie.com`; images from
-   `self` and `i.ytimg.com`), `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`,
-   `Permissions-Policy`, COOP. **If you edit the inline `<script>` in `index.html` /
-   `privacy.html`, recompute its SHA-256 and update the CSP** or theme/language
-   restore will be blocked.
-
-## Testing done for this version
-
-| Check | Result |
-| --- | --- |
-| `npm test` (18 server tests: validation, spam, 405/413/415, 503 when unconfigured, 200 only after provider accepts, 502 on provider failure, HTML escaping, rate limit, origin check) | Pass |
-| `npm run build` | Pass, no warnings |
-| Enquiry end-to-end on the production build → local test webhook | Received payload; success shown only after 200 |
-| Enquiry with no provider | Failure message, input kept, nothing stored |
-| Production CSP via `npm run preview` | No violations; 3D chunk, fonts, thumbnails load |
-| Overflow at 320/375/481/768/1024/1440 px × mr/hi/en | No overflowing elements |
-| Video modal | Opens nocookie embed, focus to Close, Escape closes, iframe removed, focus and scroll restored |
-| Mobile menu, filters, show-more, language + theme persistence | Working |
-| Heading outline, image alts, control names, duplicate IDs | No issues found |
-| CLS (PerformanceObserver) | 0.004 |
-
-**Not verified:** actual YouTube playback inside the embed (the test browser could not
-show the cross-origin frame), LCP/INP numbers (the test browser was not producing paint
-frames reliably — run Lighthouse on a deployed preview), real Resend delivery (no key),
-the reduced-motion and no-WebGL branches in a real browser (logic reviewed; the
-context-loss fallback was tested), screen readers, and Safari/Firefox.
-
-## Links
-
-* YouTube: https://www.youtube.com/@INBrownTown (verified)
-* Instagram: https://www.instagram.com/inbrowntown/ (client-supplied)
-* Founder: https://www.instagram.com/ayesha.sayyad/ (client-supplied)
-
-© INBrownTown. Design & engineering by PaviqLabs.
+## Rules for this repository
+No secrets in Git. No push to `main`, Cloudflare resource creation, paid features, DNS changes or
+production deploys without the owner's approval. The client's domain stays in the client's
+GoDaddy account. See `docs/OPERATIONS.md` §2 for the change workflow.

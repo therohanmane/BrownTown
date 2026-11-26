@@ -30,13 +30,13 @@ There is deliberately **no development bypass**. Local admin testing uses
 `npm run admin:preview`, which signs throwaway tokens in memory and is never deployed.
 
 ### Setting up Access (owner, in the Cloudflare dashboard, no code)
-1. Zero Trust → Access → Applications → *Add* → *Self-hosted*.
-2. Application domain: the hostname that serves the admin and API (see `DEPLOYMENT.md`), with
-   paths `/admin/*` and `/api/admin/*`. **Do not** include `/api/inquiries` (it must stay public).
-3. Policy: *Allow*, include *Emails* = the approved admin addresses only.
-4. Copy the **Application Audience (AUD) tag** → Worker var `ACCESS_AUD`. Team domain → `ACCESS_TEAM_DOMAIN`.
-5. Put the same addresses in `ADMIN_EMAILS`.
-6. Verify: open `/api/admin/me` in a private window → Access login page. `curl` without a token → 401/403.
+Protect the **whole Worker** (all its hostnames, including `workers.dev`): Workers & Pages →
+the Worker → Settings → Domains & Routes → *Enable Cloudflare Access* (choose **All traffic**),
+policy *Allow → Emails →* approved admins only. The public form is unaffected because the
+website reaches the Worker through a **service binding** (`functions/api/[[path]].js`), not
+through the Worker's public hostname. Then copy the AUD tag and team domain into the Worker
+vars (`ACCESS_AUD`, `ACCESS_TEAM_DOMAIN`) and the same emails into `ADMIN_EMAILS`.
+Step-by-step with verification: `DEPLOYMENT.md` §2.3 and §2.6.
 
 ## CSRF
 Access uses a cookie, so state-changing admin requests must carry
@@ -70,6 +70,18 @@ API never approves preflights.
 Set with `npx wrangler secret put <NAME> --env <env>`; never in `wrangler.toml` or Git.
 See `ENVIRONMENT_VARIABLES.md`. Interns get **no** production Cloudflare access; they
 work against local or preview environments.
+
+## Website hardening (Cloudflare Pages)
+- `_headers` is generated at build time (`integrations/pages-output.mjs`): strict CSP
+  (`script-src 'self'` + sha256 hashes of the two inline scripts, `style-src 'self'`,
+  `connect-src 'self'`, frames only from `youtube-nocookie.com`, `frame-ancestors 'none'`),
+  HSTS, `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`,
+  `Permissions-Policy`, COOP. A build test fails if any inline script is missing from the CSP
+  or a header exceeds Pages' 2,000-character limit.
+- No third-party scripts, styles, fonts or analytics. YouTube loads only when a visitor presses play.
+- The Pages Function forwards only `POST /api/inquiries` and `GET /api/health`; every other
+  `/api/*` path (including `/api/admin/*`) returns 404 on the public site.
+- Browser preferences (language, theme) are the only things stored client-side; no tokens.
 
 ## Verified by tests
 `tests/worker/admin.test.js` runs these attacks against the real verification code:

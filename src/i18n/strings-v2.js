@@ -20,7 +20,7 @@ export const STRINGS_V2 = {
   navContact: { mr: 'संपर्क', hi: 'संपर्क', en: 'Contact' },
   navPrimaryLabel: { mr: 'मुख्य मेनू', hi: 'मुख्य मेनू', en: 'Main menu' },
   navMobileLabel: { mr: 'मोबाईल मेनू', hi: 'मोबाइल मेनू', en: 'Mobile menu' },
-  homeLabel: { mr: 'INBrownTown मुख्यपृष्ठ', hi: 'INBrownTown होम', en: 'INBrownTown home' },
+  homeLabel: { mr: 'मुख्यपृष्ठ', hi: 'होम', en: 'home page' },
 
   /* ---------- Page titles and descriptions (SEO) ---------- */
   meta_home_title: {
@@ -91,6 +91,8 @@ export const STRINGS_V2 = {
 
   /* ---------- Contact ---------- */
   contactBaseLabel: { mr: 'आमचा तळ', hi: 'हमारा आधार', en: 'Based in' },
+  contactEmailLabel: { mr: 'ईमेल', hi: 'ईमेल', en: 'Email' },
+  contactPhoneLabel: { mr: 'फोन', hi: 'फ़ोन', en: 'Phone' },
   contactFollowLabel: { mr: 'आम्हाला इथे शोधा', hi: 'हमें यहाँ खोजें', en: 'Find us on' },
 
   /* ---------- Form (changed: enquiries are now stored on the server) ---------- */

@@ -81,6 +81,12 @@ test('CSP allows exactly the inline scripts the pages contain; no inline styles'
   }
 });
 
+test('_headers stays within Cloudflare Pages limits (100 rules, 2,000 chars per header)', () => {
+  const lines = readFileSync(join(DIST, '_headers'), 'utf8').split('\n');
+  assert.ok(lines.filter((l) => l && !/^\s/.test(l)).length <= 100);
+  for (const l of lines.filter((l) => /^\s/.test(l))) assert.ok(l.trim().length <= 2000, `header too long (${l.trim().length}): ${l.trim().slice(0, 40)}…`);
+});
+
 test('no third-party scripts, styles or fonts; YouTube only via thumbnails and links', () => {
   for (const lang of LANGS) for (const p of PAGE_IDS) {
     const h = html(pathFor(lang, p));

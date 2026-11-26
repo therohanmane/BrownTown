@@ -419,7 +419,7 @@ html:lang(mr) .story-kicker, html:lang(hi) .story-kicker { letter-spacing: .02em
 .chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
 :root[data-theme="dark"] .chip[aria-pressed="true"] { background: var(--orange); border-color: var(--orange); color: var(--navy); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .chip[aria-pressed="true"] { background: var(--orange); border-color: var(--orange); color: var(--navy); } }
-.chip-count { font-size: .75rem; opacity: .75; font-variant-numeric: tabular-nums; }
+.chip-count { font-size: .75rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .sort-control { display: inline-flex; align-items: center; gap: 8px; font-size: .88rem; color: var(--muted); }
 .sort-control select { min-height: 40px; border: 1px solid var(--line-strong); border-radius: 999px; padding: 0 12px; background: var(--surface); }
 .catalogue-count { margin: 16px 0; font-size: .85rem; color: var(--muted); }

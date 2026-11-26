@@ -40,7 +40,7 @@ npx wrangler dev          # then submit the form against http://localhost:8787
 |---|---|---|
 | 2026-11-26 | Claude workspace (Node 22.23.5) | `npm test` 48/48 pass; browser 11/11 pass (Chrome, desktop 1280 px + phone 375 px) |
 | 2026-11-26 | Owner PC Linux shell (Node 22.23.4) | `npm test`: see the commit message of the backend commit |
-| 2026-11-26 | Claude workspace (Node 22.23.5, Astro 7.4.13, Wrangler 4.168.0) | 1.x baseline `vite build` OK (Three.js chunk 136 kB gzip). 2.0: `npm test` 44/44, build tests 10/10, `npm run e2e` 7/7 (real workerd + local D1), admin browser 11/11 |
+| 2026-11-26 | Claude workspace (Node 22.23.5, Astro 7.4.13, Wrangler 4.168.0) | 1.x baseline `vite build` OK (Three.js chunk 136 kB gzip). 2.0: `npm test` 44/44, `npm run e2e` 7/7 (real workerd + local D1), admin browser 11/11, site browser 19/19 (axe 0 violations, 21 pages), build tests 11/11 |
 
 ## Not yet run (environment had no package access) — superseded 26 Nov 2026, see results log
 - `npm run build` (Vite / Astro): the Windows `node_modules` can't run in Linux, and npm was blocked

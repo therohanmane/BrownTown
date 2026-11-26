@@ -3,7 +3,7 @@
 interface Props { href: string; label: string; invert?: boolean }
 const { href, label, invert = false } = Astro.props;
 ---
-<a class:list={['brand', { 'brand-invert': invert }]} href={href} aria-label={label}>
+<a class:list={['brand', { 'brand-invert': invert }]} href={href}>
   <span class="brand-mark" aria-hidden="true">IN</span>
-  <span class="brand-word" aria-hidden="true">INBrown<span>Town</span></span>
+  <span class="brand-word">INBrown<span>Town</span></span><span class="visually-hidden"> — {label}</span>
 </a>

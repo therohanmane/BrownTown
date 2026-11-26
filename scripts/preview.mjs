@@ -13,6 +13,7 @@
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize, resolve } from 'node:path';
+import { gzipSync } from 'node:zlib';
 
 const DIST = resolve(import.meta.dirname, '../dist');
 const PORT = Number(process.env.PORT || 4321);
@@ -95,7 +96,15 @@ createServer(async (req, res) => {
   }
   let status = 200;
   if (!file) { file = join(DIST, '404.html'); status = 404; }
-  const data = await readFile(file);
-  res.writeHead(status, { 'Content-Type': TYPES[extname(file)] || 'application/octet-stream', ...headersFor(path) });
+  let data = await readFile(file);
+  const type = TYPES[extname(file)] || 'application/octet-stream';
+  const extra = {};
+  // Cloudflare compresses text responses; do the same so local measurements are comparable.
+  if (/text|javascript|json|xml|svg/.test(type) && /\bgzip\b/.test(req.headers['accept-encoding'] || '')) {
+    data = gzipSync(data);
+    extra['Content-Encoding'] = 'gzip';
+    extra.Vary = 'Accept-Encoding';
+  }
+  res.writeHead(status, { 'Content-Type': type, ...extra, ...headersFor(path) });
   res.end(req.method === 'HEAD' ? undefined : data);
 }).listen(PORT, () => console.log(`Preview: http://localhost:${PORT}/  (dist/, Cloudflare Pages rules${API_ORIGIN ? `, /api → ${API_ORIGIN}` : ''})`));

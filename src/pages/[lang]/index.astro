@@ -48,7 +48,7 @@ const proof = [
         <div class="hero-photo">
           <Picture src={image(heroImg.src)} formats={['avif', 'webp']} widths={[360, 540, 720]}
             sizes="(min-width: 1024px) 460px, (min-width: 640px) 420px, 88vw"
-            alt={pick(lang, heroImg.alt)} loading="eager" fetchpriority="high" />
+            alt={pick(lang, heroImg.alt)} loading="eager" />
         </div>
         <figcaption class="hero-caption"><span class="rec-dot" aria-hidden="true"></span>{t('heroPhotoCaption')}</figcaption>
       </figure>

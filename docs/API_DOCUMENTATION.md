@@ -4,6 +4,11 @@ Implementation: `worker/src/index.js` (Cloudflare Worker). All responses are JSO
 (`Content-Type: application/json`, `Cache-Control: no-store`) unless noted. Errors
 always have the shape `{ "ok": false, "error": "<code>" }`, with no stack traces or SQL.
 
+> **How the website reaches the API:** the site posts to its own origin
+> (`/api/inquiries`). A Pages Function (`functions/api/[[path]].js`) forwards only
+> `POST /api/inquiries` and `GET /api/health` to this Worker through a service binding.
+> Admin routes are served only on the Worker's own hostname, behind Cloudflare Access.
+
 ## Public
 
 ### `POST /api/inquiries`

@@ -19,11 +19,16 @@
 
 Local development: copy `worker/.dev.vars.example` → `worker/.dev.vars` (git-ignored).
 
-## Site build (to be finalised with the Astro migration)
-| Name | Purpose |
-|---|---|
-| `VITE_SITE_URL` (→ `PUBLIC_SITE_URL` in Astro) | Production origin for canonical, hreflang and sitemap. Empty until the domain is confirmed |
-| `PUBLIC_API_URL` (planned) | Where the form posts, if the API is on a different host |
+## Website build (Cloudflare Pages → Settings → Variables, or `.env` locally)
+| Name | Required | Purpose |
+|---|---|---|
+| `PUBLIC_SITE_URL` | production only | Origin of the live site, e.g. `https://www.example.com` (no trailing slash). Enables canonical, hreflang, `og:url`/`og:image`, `sitemap.xml`. **Leave empty for previews and until the client confirms the domain** |
+| `NODE_VERSION` | Pages build | `22` |
+| `YOUTUBE_API_KEY` | optional, local only | Used by `scripts/sync-youtube-meta.mjs`; never deployed |
 
-The old Vercel variables in `.env.example` (`ENQUIRY_WEBHOOK_URL`, `ENQUIRY_WEBHOOK_SECRET`)
-belong to the legacy `/api/enquiry` handler and will be removed with it.
+## Pages Function binding (root `wrangler.toml`)
+| Binding | Preview | Production |
+|---|---|---|
+| `API` (service binding) | `inbrowntown-api-staging` | `inbrowntown-api` |
+
+The site has no other secrets: the form posts to its own origin and the Pages Function forwards to the Worker.

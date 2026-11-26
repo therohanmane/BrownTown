@@ -32,8 +32,8 @@ const socials = [['youtube', 'YouTube', SOCIAL.youtube], ['instagram', 'Instagra
             <dt>{t('contactBaseLabel')}</dt>
             <dd><Icon name="pin" />{pick(lang, CONTACT.city.value)}</dd>
           </div>
-          {CONTACT.email.verified && CONTACT.email.value && <div><dt>Email</dt><dd><a href={`mailto:${CONTACT.email.value}`}>{CONTACT.email.value}</a></dd></div>}
-          {CONTACT.phone.verified && CONTACT.phone.value && <div><dt>{t('fPhone')}</dt><dd><a href={`tel:${CONTACT.phone.value.replace(/\s/g, '')}`}>{CONTACT.phone.value}</a></dd></div>}
+          {CONTACT.email.verified && CONTACT.email.value && <div><dt>{t('contactEmailLabel')}</dt><dd><a href={`mailto:${CONTACT.email.value}`}>{CONTACT.email.value}</a></dd></div>}
+          {CONTACT.phone.verified && CONTACT.phone.value && <div><dt>{t('contactPhoneLabel')}</dt><dd><a href={`tel:${CONTACT.phone.value.replace(/\s/g, '')}`}>{CONTACT.phone.value}</a></dd></div>}
           <div>
             <dt>{t('contactFollowLabel')}</dt>
             <dd class="contact-social">

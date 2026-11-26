@@ -11,7 +11,7 @@ file is a DRAFT for client review.** Text carried over unchanged from 1.x
 How to review: mark corrections directly in a copy of this file (or comment
 on the shared copy) and send it back; the developer updates the source files.
 
-## 1. Interface text added or changed in 2.0 (47 items)
+## 1. Interface text added or changed in 2.0 (49 items)
 
 | Key | मराठी (source) | हिन्दी (draft) | English (draft) |
 |---|---|---|---|
@@ -22,7 +22,7 @@ on the shared copy) and send it back; the developer updates the source files.
 | `navContact` | संपर्क | संपर्क | Contact |
 | `navPrimaryLabel` | मुख्य मेनू | मुख्य मेनू | Main menu |
 | `navMobileLabel` | मोबाईल मेनू | मोबाइल मेनू | Mobile menu |
-| `homeLabel` | INBrownTown मुख्यपृष्ठ | INBrownTown होम | INBrownTown home |
+| `homeLabel` | मुख्यपृष्ठ | होम | home page |
 | `meta_home_title` | INBrownTown — महाराष्ट्रातील खऱ्या गोष्टी, ब्रँड्ससाठी खरी पोहोच | INBrownTown — महाराष्ट्र की असली कहानियाँ, ब्रांड्स के लिए असली पहुँच | INBrownTown — Real stories from Maharashtra. Real reach for brands. |
 | `meta_home_desc` | पत्रकार आयेशा सय्यद यांचे महाराष्ट्र-केंद्रित कम्युनिटी मीडिया: मराठी, हिंदी व इंग्रजीतील ग्राउंड मुलाखती, समाजातील गोष्टी आणि स्थानिक व्यवसायांसाठी स्पष्टपणे नमूद केलेले प्रमोशन. | पत्रकार आयेशा सय्यद का महाराष्ट्र-केंद्रित कम्युनिटी मीडिया: मराठी, हिंदी और अंग्रेज़ी में ग्राउंड इंटरव्यू, समुदाय की कहानियाँ और स्थानीय व्यवसायों के लिए साफ़ तौर पर चिह्नित प्रमोशन। | Maharashtra community media led by journalist Ayesha Sayyad: ground interviews and community stories in Marathi, Hindi and English, plus clearly labelled promotion for local businesses. |
 | `meta_about_title` | आमच्याविषयी — INBrownTown | हमारे बारे में — INBrownTown | About — INBrownTown |
@@ -51,6 +51,8 @@ on the shared copy) and send it back; the developer updates the source files.
 | `noMatch` | तुमच्या शोधाशी जुळणारी गोष्ट सापडली नाही. | आपकी खोज से मेल खाती कोई कहानी नहीं मिली। | No story matches your search. |
 | `sortPopular` | लोकप्रिय आधी | लोकप्रिय पहले | Most viewed first |
 | `contactBaseLabel` | आमचा तळ | हमारा आधार | Based in |
+| `contactEmailLabel` | ईमेल | ईमेल | Email |
+| `contactPhoneLabel` | फोन | फ़ोन | Phone |
 | `contactFollowLabel` | आम्हाला इथे शोधा | हमें यहाँ खोजें | Find us on |
 | `privacyNotice` (changed from 1.x) | तुम्ही दिलेली माहिती फक्त या चौकशीला उत्तर देण्यासाठी वापरली जाते. ती INBrownTown च्या सुरक्षित सर्व्हरवर साठवली जाते, फक्त अधिकृत टीम ती पाहू शकते, आणि ती विकली किंवा इतरांना दिली जात नाही. | आपकी दी गई जानकारी केवल इस पूछताछ का जवाब देने के लिए उपयोग की जाती है। यह INBrownTown के सुरक्षित सर्वर पर रखी जाती है, केवल अधिकृत टीम इसे देख सकती है, और इसे बेचा या दूसरों को नहीं दिया जाता। | We use what you share only to reply to this enquiry. It is stored on INBrownTown's secure server, only the authorised team can see it, and it is never sold or shared with other businesses. |
 | `partnerLead` (changed from 1.x) | प्रमोशन, क्रिएटिव्ह किंवा मीडिया भागीदारीसाठी तुमची माहिती पाठवा. ती सुरक्षितपणे साठवली जाते आणि INBrownTown टीम तुम्हाला उत्तर देते. | प्रमोशन, क्रिएटिव या मीडिया साझेदारी के लिए अपनी जानकारी भेजें। यह सुरक्षित रूप से रखी जाती है और INBrownTown टीम आपको जवाब देती है। | Tell us about your promotion, creative or media-partnership idea. Your enquiry is stored securely and the INBrownTown team will reply. |
