@@ -1,0 +1,23 @@
+# Cloudflare Pages project configuration (the public website).
+# The inquiry API/admin Worker has its own config in worker/wrangler.toml.
+# Nothing here is deployed automatically — see docs/DEPLOYMENT.md.
+name = "inbrowntown"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-11-01"
+
+# Local `wrangler pages dev`: bind to the Worker started with `wrangler dev` in worker/.
+[[services]]
+binding = "API"
+service = "inbrowntown-api"
+
+# Preview deployments (staging) → staging Worker
+[env.preview]
+[[env.preview.services]]
+binding = "API"
+service = "inbrowntown-api-staging"
+
+# Production deployment → production Worker
+[env.production]
+[[env.production.services]]
+binding = "API"
+service = "inbrowntown-api"
