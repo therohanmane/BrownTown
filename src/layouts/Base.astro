@@ -1,0 +1,102 @@
+---
+/**
+ * Shared page shell: <head> (localized title, description, canonical, hreflang,
+ * Open Graph, JSON-LD), icon sprite, header, footer and the base client script.
+ *
+ * Absolute URLs (canonical, hreflang, og:url, og:image) are emitted only when
+ * PUBLIC_SITE_URL is set at build time — the production domain is not
+ * confirmed yet, and a wrong canonical is worse than none.
+ */
+import '@fontsource-variable/inter';
+import '@fontsource-variable/noto-sans-devanagari';
+import '@fontsource-variable/source-serif-4';
+import '@fontsource-variable/noto-serif-devanagari';
+import '../styles/main.css';
+
+import Sprite from '../components/Sprite.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import VideoModal from '../components/VideoModal.astro';
+import { LANGS, LANG_META, DEFAULT_LANG, pathFor } from '../i18n/routes.js';
+import { useTranslations, clientStrings } from '../i18n/dictionary.js';
+import { SOCIAL } from '../data/site.js';
+
+interface Props {
+  lang: string;
+  page: string;           // page id from routes.js (home, about, …)
+  title: string;
+  description: string;
+  clientKeys?: string[];  // strings needed by this page's browser scripts
+  modal?: boolean;        // include the video player dialog
+  noindex?: boolean;
+  bodyClass?: string;
+}
+
+const { lang, page, title, description, clientKeys = [], modal = false, noindex = false, bodyClass } = Astro.props;
+const t = useTranslations(lang);
+const site = Astro.site ? Astro.site.href.replace(/\/+$/, '') : '';
+const abs = (path: string) => (site ? site + path : '');
+const canonical = noindex ? '' : abs(pathFor(lang, page));
+const ogImage = abs('/media/og-card.jpg');
+
+const BASE_KEYS = ['menuOpen', 'menuClose', 'themeToDark', 'themeToLight'];
+const i18nJson = JSON.stringify(clientStrings(lang, [...new Set([...BASE_KEYS, ...clientKeys])])).replace(/</g, '\\u003c');
+
+// Organization data: only confirmed facts (see docs/CLIENT-APPROVALS.md).
+// The YouTube channel was verified via YouTube oEmbed. No logo: the official
+// logo file has not been supplied.
+const org = page === 'home' ? {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'INBrownTown',
+  ...(site ? { url: `${site}/` } : {}),
+  founder: { '@type': 'Person', name: 'Ayesha Sayyad' },
+  areaServed: 'Maharashtra, India',
+  sameAs: [SOCIAL.youtube.url]
+} : null;
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  {noindex && <meta name="robots" content="noindex">}
+  <meta name="theme-color" content="#101827">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  {canonical && <link rel="canonical" href={canonical}>}
+  {site && !noindex && LANGS.map((l) => <link rel="alternate" hreflang={l} href={abs(pathFor(l, page))}>)}
+  {site && !noindex && <link rel="alternate" hreflang="x-default" href={abs(pathFor(DEFAULT_LANG, page))}>}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="INBrownTown">
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:locale" content={LANG_META[lang].locale}>
+  {LANGS.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={LANG_META[l].locale}>)}
+  {canonical && <meta property="og:url" content={canonical}>}
+  {ogImage && <meta property="og:image" content={ogImage}>}
+  {ogImage && <meta property="og:image:width" content="1200">}
+  {ogImage && <meta property="og:image:height" content="630">}
+  <meta name="twitter:card" content="summary_large_image">
+  {ogImage && <meta name="twitter:image" content={ogImage}>}
+  {org && <script type="application/ld+json" set:html={JSON.stringify(org)} />}
+  <!-- Marks JS as available and applies the saved light/dark choice before first paint (hash-allowed in the CSP). -->
+  <script is:inline>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('inb_brand_theme');if(t==='dark'||t==='light')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body class={bodyClass}>
+  <Sprite />
+  <a class="skip-link" href="#main">{t('skip')}</a>
+  <Header lang={lang} page={page} />
+  <main id="main" tabindex="-1">
+    <slot />
+  </main>
+  <Footer lang={lang} />
+  {modal && <VideoModal lang={lang} />}
+  <script type="application/json" id="i18n" set:html={i18nJson} />
+  <script>
+    import '../scripts/site.js';
+  </script>
+</body>
+</html>

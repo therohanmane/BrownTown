@@ -1,0 +1,90 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import FeaturedStories from '../../components/FeaturedStories.astro';
+import ServiceTracks from '../../components/ServiceTracks.astro';
+import Founder from '../../components/Founder.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { langPaths, pathFor } from '../../i18n/routes.js';
+import { useTranslations, pick, num } from '../../i18n/dictionary.js';
+import { CATALOGUE } from '../../data/catalogue.js';
+import { HUBS, STATS, FOUNDER } from '../../data/site.js';
+import { image } from '../../data/images.js';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.params;
+const t = useTranslations(lang);
+const heroImg = FOUNDER.gallery.find((g) => g.src === 'founder_post_2.jpg');
+// Only facts the site can stand behind; channel stats appear once verified in site.js.
+const proof = [
+  ...STATS.filter((s) => s.verified).map((s) => ({ value: s.value, label: pick(lang, s.label) })),
+  { value: num(lang, CATALOGUE.length), label: t('proofStories') },
+  { value: num(lang, HUBS.length), label: t('proofHubs') },
+  { value: num(lang, 3), label: t('proofLangs') }
+];
+---
+<Base lang={lang} page="home" title={t('meta_home_title')} description={t('meta_home_desc')} modal clientKeys={[]}>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow eyebrow-onair"><span class="rec-dot" aria-hidden="true"></span><span>{t('heroEyebrow')}</span></p>
+        <h1 class="hero-title" id="hero-title">
+          <span>{t('heroTitleA')}</span>
+          <span class="accent">{t('heroTitleB')}</span>
+        </h1>
+        <p class="hero-brandline">{t('brandLine')}</p>
+        <p class="hero-lead">{t('heroLead')}</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary btn-lg" href={pathFor(lang, 'media')}><Icon name="play" /><span>{t('ctaWatch')}</span></a>
+          <a class="btn btn-ghost btn-lg" href={pathFor(lang, 'contact')}><span>{t('ctaPromote')}</span><Icon name="arrow" /></a>
+        </div>
+        <dl class="proof-strip">
+          {proof.map((p) => <div><dt>{p.value}</dt><dd>{p.label}</dd></div>)}
+          <div><dt class="proof-platforms">{t('proofPlatforms')}</dt><dd>{t('proofPlatformsLabel')}</dd></div>
+        </dl>
+      </div>
+      <figure class="hero-visual">
+        <div class="hero-photo">
+          <Picture src={image(heroImg.src)} formats={['avif', 'webp']} widths={[360, 540, 720]}
+            sizes="(min-width: 1024px) 460px, (min-width: 640px) 420px, 88vw"
+            alt={pick(lang, heroImg.alt)} loading="eager" fetchpriority="high" />
+        </div>
+        <figcaption class="hero-caption"><span class="rec-dot" aria-hidden="true"></span>{t('heroPhotoCaption')}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section home-roles" aria-labelledby="roles-title">
+    <div class="container">
+      <header class="section-head section-head-center">
+        <p class="eyebrow">{t('homeIntroEyebrow')}</p>
+        <h2 id="roles-title" class="section-title">{t('servicesTitle')}</h2>
+        <p class="section-lead">{t('servicesLead')}</p>
+      </header>
+      <ServiceTracks lang={lang} />
+      <p class="section-more"><a class="btn btn-text" href={pathFor(lang, 'services')}><span>{t('ctaServices')}</span><Icon name="arrow" /></a></p>
+    </div>
+  </section>
+
+  <section class="section stories" aria-labelledby="stories-title">
+    <div class="container">
+      <header class="section-head section-head-split">
+        <div>
+          <p class="eyebrow">{t('storiesEyebrow')}</p>
+          <h2 id="stories-title" class="section-title">{t('storiesTitle')}</h2>
+          <p class="section-lead">{t('storiesLead')}</p>
+        </div>
+        <a class="btn btn-outline" href={pathFor(lang, 'media')}><span>{t('ctaAllStories')}</span><Icon name="arrow" /></a>
+      </header>
+      <FeaturedStories lang={lang} />
+    </div>
+  </section>
+
+  <Founder lang={lang} compact />
+  <CtaBand lang={lang} />
+</Base>
+
+<script>
+  import '../../scripts/modal.js';
+</script>

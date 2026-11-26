@@ -1,0 +1,5 @@
+# Cloudflare Pages redirects (https://developers.cloudflare.com/pages/configuration/redirects/)
+# 1.x URLs → 2.0 localized pages
+/privacy        /en/privacy/  301
+/privacy.html   /en/privacy/  301
+/index.html     /             301

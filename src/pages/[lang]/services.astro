@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import ServiceTracks from '../../components/ServiceTracks.astro';
+import Steps from '../../components/Steps.astro';
+import Icon from '../../components/Icon.astro';
+import { langPaths, pathFor } from '../../i18n/routes.js';
+import { useTranslations } from '../../i18n/dictionary.js';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.params;
+const t = useTranslations(lang);
+---
+<Base lang={lang} page="services" title={t('meta_services_title')} description={t('meta_services_desc')}>
+  <PageHead eyebrow={t('servicesEyebrow')} title={t('servicesTitle')} lead={t('servicesLead')} />
+  <section class="section services" aria-label={t('navServices')}>
+    <div class="container">
+      <ServiceTracks lang={lang} heading="h2" />
+    </div>
+  </section>
+  <section class="section partner" aria-labelledby="process-title">
+    <div class="container partner-grid">
+      <div class="partner-copy">
+        <p class="eyebrow">{t('partnerEyebrow')}</p>
+        <h2 id="process-title" class="section-title">{t('partnerTitle')}</h2>
+        <p class="section-lead">{t('partnerLead')}</p>
+        <a class="btn btn-primary btn-lg process-cta" href={pathFor(lang, 'contact')}><span>{t('ctaContact')}</span><Icon name="arrow" /></a>
+      </div>
+      <Steps lang={lang} />
+    </div>
+  </section>
+</Base>

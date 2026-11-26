@@ -1,0 +1,9 @@
+---
+import StoryCard from './StoryCard.astro';
+import { FEATURED } from '../data/catalogue.js';
+interface Props { lang: string; heading?: 'h2' | 'h3' }
+const { lang, heading = 'h3' } = Astro.props;
+---
+<div class="featured-grid">
+  {FEATURED.map((v, i) => <StoryCard v={v} lang={lang} lead={i === 0} heading={heading} />)}
+</div>

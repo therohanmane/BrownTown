@@ -1,0 +1,81 @@
+---
+/**
+ * Coverage hubs: a diagram of relative city positions (equirectangular,
+ * longitude scaled by cos 19°). Deliberately no state outline — we do not
+ * ship a verified boundary dataset. Rendered at build time.
+ */
+import Icon from './Icon.astro';
+import { HUBS } from '../data/site.js';
+import { videoById } from '../data/catalogue.js';
+import { useTranslations, pick } from '../i18n/dictionary.js';
+
+interface Props { lang: string }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const W = 640, H = 440, K = 55, LAT0 = 15.8, LON0 = 72.4, X0 = 130, Y0 = 390;
+const COS = Math.cos((19 * Math.PI) / 180);
+const project = ({ lat, lon }) => ({ x: X0 + (lon - LON0) * K * COS, y: Y0 - (lat - LAT0) * K });
+const LABEL = {
+  mumbai: { dx: -12, dy: 4, anchor: 'end' },
+  pune: { dx: -12, dy: 18, anchor: 'end' },
+  baramati: { dx: 12, dy: 14, anchor: 'start' },
+  nashik: { dx: 12, dy: -6, anchor: 'start' },
+  nagpur: { dx: 0, dy: -18, anchor: 'middle' },
+  kolhapur: { dx: 12, dy: 6, anchor: 'start' }
+};
+const base = project(HUBS.find((h) => h.base));
+const lats = [16, 18, 20, 22].map((lat) => ({ lat, y: project({ lat, lon: LON0 }).y }));
+const lons = [73, 75, 77, 79].map((lon) => ({ lon, x: project({ lat: LAT0, lon }).x }));
+const hubs = HUBS.map((h) => {
+  const p = project(h);
+  const mx = (p.x + base.x) / 2, my = Math.min(p.y, base.y) - Math.hypot(p.x - base.x, p.y - base.y) * 0.25;
+  return { ...h, p, link: h.base ? null : `M${base.x.toFixed(1)} ${base.y.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`, l: LABEL[h.id] || { dx: 10, dy: 4, anchor: 'start' }, story: h.storyId ? videoById(h.storyId) : null };
+});
+---
+<section class="section coverage" id="coverage" aria-labelledby="coverage-title">
+  <div class="container coverage-grid">
+    <header class="section-head">
+      <p class="eyebrow">{t('coverageEyebrow')}</p>
+      <h2 id="coverage-title" class="section-title">{t('coverageTitle')}</h2>
+      <p class="section-lead">{t('coverageLead')}</p>
+      <ul class="hub-list">
+        {hubs.map((h) => (
+          <li class:list={['hub', { 'is-base': h.base }]}>
+            <Icon name="pin" />
+            <div>
+              <p class="hub-name">{pick(lang, h.name)}{h.base && <span class="hub-tag">{t('coverageBase')}</span>}</p>
+              <p class="hub-region">{pick(lang, h.region)}</p>
+              {h.story && (
+                <button type="button" class="hub-story" data-play={h.story.youtubeId} data-title={h.story.title}>
+                  <Icon name="play" /><span>{t('coverageStory')}</span>
+                </button>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </header>
+    <figure class="coverage-figure">
+      <div class="coverage-diagram">
+        <svg class="coverage-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={t('coverageFigure')}>
+          <g class="cv-grid">
+            {lats.map(({ lat, y }) => <><line x1="40" x2={W - 30} y1={y} y2={y} /><text x="36" y={y + 4} text-anchor="end">{lat}°N</text></>)}
+            {lons.map(({ lon, x }) => <><line x1={x} x2={x} y1="30" y2={H - 30} /><text x={x} y={H - 14} text-anchor="middle">{lon}°E</text></>)}
+          </g>
+          <g class="cv-links">{hubs.filter((h) => h.link).map((h) => <path d={h.link} />)}</g>
+          <g class="cv-nodes">
+            {hubs.map((h) => (
+              <g class:list={['cv-node', { 'is-base': h.base }]} transform={`translate(${h.p.x.toFixed(1)} ${h.p.y.toFixed(1)})`}>
+                {h.base && <circle class="cv-halo" r="16" />}
+                <circle r={h.base ? 7 : 5} />
+                <text x={h.l.dx} y={h.l.dy} text-anchor={h.l.anchor}>{pick(lang, h.name)}</text>
+              </g>
+            ))}
+          </g>
+        </svg>
+      </div>
+      <figcaption>{t('coverageNote')}</figcaption>
+    </figure>
+  </div>
+</section>

@@ -1,0 +1,49 @@
+---
+/**
+ * The two clearly separated roles: journalism (free) and paid promotion.
+ * Services come from src/data/site.js (configurable for client review).
+ * Formal PR / media-relations services are intentionally not listed.
+ */
+import Icon from './Icon.astro';
+import { JOURNALISM, BUSINESS } from '../data/site.js';
+import { useTranslations, pick } from '../i18n/dictionary.js';
+import { pathFor } from '../i18n/routes.js';
+
+interface Props { lang: string; heading?: 'h2' | 'h3' }
+const { lang, heading: H = 'h3' } = Astro.props;
+const t = useTranslations(lang);
+const SH = H === 'h2' ? 'h3' : 'h4';
+---
+<div class="tracks">
+  <article class="track track-editorial" aria-labelledby="track-j-title">
+    <div class="track-head">
+      <H id="track-j-title">{t('journalismTitle')}</H>
+      <p>{t('journalismLead')}</p>
+    </div>
+    <ul class="service-list">
+      {JOURNALISM.map((s) => (
+        <li class="service">
+          <span class="service-icon"><Icon name={s.icon} /></span>
+          <div><SH>{pick(lang, s.title)}</SH><p>{pick(lang, s.desc)}</p></div>
+        </li>
+      ))}
+    </ul>
+    <a class="btn btn-outline" href={pathFor(lang, 'media')}><span>{t('ctaJournalism')}</span><Icon name="arrow" /></a>
+  </article>
+  <article class="track track-commercial" aria-labelledby="track-b-title">
+    <div class="track-head">
+      <p class="paid-badge">{t('paidLabel')}</p>
+      <H id="track-b-title">{t('businessTitle')}</H>
+      <p>{t('businessLead')}</p>
+    </div>
+    <ul class="service-list">
+      {BUSINESS.map((s) => (
+        <li class="service">
+          <span class="service-icon"><Icon name={s.icon} /></span>
+          <div><SH>{pick(lang, s.title)}{s.onRequest && <span class="tag">{t('onRequest')}</span>}</SH><p>{pick(lang, s.desc)}</p></div>
+        </li>
+      ))}
+    </ul>
+    <a class="btn btn-primary" href={pathFor(lang, 'contact')}><span>{t('ctaBusiness')}</span><Icon name="arrow" /></a>
+  </article>
+</div>

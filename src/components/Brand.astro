@@ -1,0 +1,9 @@
+---
+// Existing wordmark + "IN" monogram (brand identity preserved from 1.x; no new logo).
+interface Props { href: string; label: string; invert?: boolean }
+const { href, label, invert = false } = Astro.props;
+---
+<a class:list={['brand', { 'brand-invert': invert }]} href={href} aria-label={label}>
+  <span class="brand-mark" aria-hidden="true">IN</span>
+  <span class="brand-word" aria-hidden="true">INBrown<span>Town</span></span>
+</a>

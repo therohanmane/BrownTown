@@ -1,0 +1,47 @@
+---
+import Icon from './Icon.astro';
+import Brand from './Brand.astro';
+import { LANGS, LANG_META, NAV, pathFor } from '../i18n/routes.js';
+import { useTranslations } from '../i18n/dictionary.js';
+
+interface Props { lang: string; page: string }
+const { lang, page } = Astro.props;
+const t = useTranslations(lang);
+const items = NAV.map(([id, key]) => ({ id, href: pathFor(lang, id), label: t(key), current: id === page }));
+---
+<header class="site-header" id="top">
+  <div class="container header-row">
+    <Brand href={pathFor(lang)} label={t('homeLabel')} />
+
+    <nav class="primary-nav" aria-label={t('navPrimaryLabel')}>
+      <ul>
+        {items.map((i) => <li><a href={i.href} aria-current={i.current ? 'page' : undefined}>{i.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="header-tools">
+      <nav class="lang-switch" aria-label={t('langLabel')}>
+        {LANGS.map((l) => (
+          <a class="lang-btn" href={pathFor(l, page)} hreflang={l} lang={l} data-lang={l} aria-current={l === lang ? 'true' : undefined}>{LANG_META[l].short}</a>
+        ))}
+      </nav>
+      <button type="button" class="icon-btn theme-btn" id="theme-btn" aria-label={t('themeToDark')}>
+        <Icon name="moon" class="icon icon-moon" />
+        <Icon name="sun" class="icon icon-sun" />
+      </button>
+      {page !== 'contact' && <a class="btn btn-primary btn-sm header-cta" href={pathFor(lang, 'contact')}>{t('navPartner')}</a>}
+      <button type="button" class="icon-btn menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-nav" aria-label={t('menuOpen')}>
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-menu" /></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-nav" id="mobile-nav" hidden>
+    <nav class="container" aria-label={t('navMobileLabel')}>
+      <ul>
+        {items.map((i) => <li><a href={i.href} aria-current={i.current ? 'page' : undefined}>{i.label}</a></li>)}
+        <li><a href={pathFor(lang, 'contact')} class="btn btn-primary">{t('navPartner')}</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>

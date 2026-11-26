@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import FeaturedStories from '../../components/FeaturedStories.astro';
+import Catalogue from '../../components/Catalogue.astro';
+import { langPaths } from '../../i18n/routes.js';
+import { useTranslations } from '../../i18n/dictionary.js';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.params;
+const t = useTranslations(lang);
+---
+<Base lang={lang} page="media" title={t('meta_media_title')} description={t('meta_media_desc')} modal
+  clientKeys={['showingCount']}>
+  <PageHead eyebrow={t('mediaEyebrow')} title={t('storiesTitle')} lead={t('storiesLead')} />
+  <section class="section stories" aria-label={t('storiesEyebrow')}>
+    <div class="container">
+      <FeaturedStories lang={lang} heading="h2" />
+      <Catalogue lang={lang} />
+    </div>
+  </section>
+</Base>
+
+<script>
+  import '../../scripts/modal.js';
+  import '../../scripts/catalogue.js';
+</script>

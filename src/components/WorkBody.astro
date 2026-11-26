@@ -1,0 +1,50 @@
+---
+/**
+ * Case studies. Only entries with client.permission === true are published,
+ * and results appear only when measured and client-approved. With none
+ * approved (current state) this shows an honest empty state.
+ */
+import { Picture } from 'astro:assets';
+import Icon from './Icon.astro';
+import { CASE_STUDIES } from '../data/site.js';
+import { image } from '../data/images.js';
+import { useTranslations, pick } from '../i18n/dictionary.js';
+import { pathFor } from '../i18n/routes.js';
+
+interface Props { lang: string }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const approved = CASE_STUDIES.filter((c) => c.client?.permission === true);
+---
+{approved.length === 0 ? (
+  <div class="work-empty">
+    <div class="work-empty-copy">
+      <h2>{t('workEmptyTitle')}</h2>
+      <p>{t('workEmptyBody')}</p>
+      <a class="btn btn-primary" href={pathFor(lang, 'contact')}><span>{t('workCta')}</span><Icon name="arrow" /></a>
+    </div>
+    <div class="work-spec">
+      <p class="paid-badge">{t('paidLabel')}</p>
+      <h3>{t('workIncludesTitle')}</h3>
+      <ol>{['workIncl1', 'workIncl2', 'workIncl3', 'workIncl4', 'workIncl5'].map((k) => <li>{t(k)}</li>)}</ol>
+    </div>
+  </div>
+) : (
+  <ul class="case-grid">
+    {approved.map((c) => (
+      <li class="case">
+        {c.image && <Picture src={image(c.image)} formats={['avif', 'webp']} widths={[400, 800]} sizes="(min-width: 900px) 400px, 100vw" alt={pick(lang, c.imageAlt)} loading="lazy" />}
+        <div class="case-body">
+          <p class="paid-badge">{t('paidLabel')}</p>
+          <h2>{c.client.name}</h2>
+          <dl>
+            <dt>{t('workObjective')}</dt><dd>{pick(lang, c.objective)}</dd>
+            <dt>{t('workServices')}</dt><dd>{c.services.map((s) => t(`svc_${s}`)).join(', ')}</dd>
+            <dt>{t('workApproach')}</dt><dd>{pick(lang, c.approach)}</dd>
+            {c.results && <><dt>{t('workResults')}</dt><dd>{pick(lang, c.results)}</dd></>}
+          </dl>
+        </div>
+      </li>
+    ))}
+  </ul>
+)}

@@ -1,0 +1,90 @@
+---
+/**
+ * Business enquiry form. src/scripts/enquiry.js validates in the browser and
+ * POSTs to /api/inquiries (Cloudflare Worker → D1). Success is shown ONLY after
+ * the server answers 201, i.e. after the record is saved. The Worker repeats
+ * every check (worker/src/validation.js).
+ */
+import { useTranslations } from '../i18n/dictionary.js';
+import { pathFor } from '../i18n/routes.js';
+import { SERVICE_VALUES, BUDGET_VALUES } from '../../worker/src/validation.js';
+
+interface Props { lang: string }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<div class="form-card" id="enquiry-card">
+  <form class="enquiry-form" id="enquiry-form" novalidate>
+    <div class="form-head">
+      <h2>{t('formTitle')}</h2>
+      <span class="form-required">{t('formRequired')}</span>
+    </div>
+    <div class="form-alert" id="form-alert" role="alert" tabindex="-1" hidden></div>
+
+    <div class="field">
+      <label for="f-name"><span>{t('fName')}</span> <span aria-hidden="true">*</span></label>
+      <input id="f-name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="f-name-err">
+      <p class="field-error" id="f-name-err"></p>
+    </div>
+    <div class="field">
+      <label for="f-business"><span>{t('fBusiness')}</span> <span aria-hidden="true">*</span></label>
+      <input id="f-business" name="business" type="text" autocomplete="organization" maxlength="120" required aria-describedby="f-business-err">
+      <p class="field-error" id="f-business-err"></p>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="f-phone"><span>{t('fPhone')}</span> <span aria-hidden="true">*</span></label>
+        <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required aria-describedby="f-phone-hint f-phone-err">
+        <p class="field-hint" id="f-phone-hint">{t('fPhoneHint')}</p>
+        <p class="field-error" id="f-phone-err"></p>
+      </div>
+      <div class="field">
+        <label for="f-email">{t('fEmail')}</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" maxlength="120" aria-describedby="f-email-err">
+        <p class="field-error" id="f-email-err"></p>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="f-service"><span>{t('fService')}</span> <span aria-hidden="true">*</span></label>
+        <select id="f-service" name="service" required aria-describedby="f-service-err">
+          <option value="">{t('fServicePlaceholder')}</option>
+          {SERVICE_VALUES.map((v) => <option value={v}>{t(`svc_${v}`)}</option>)}
+        </select>
+        <p class="field-error" id="f-service-err"></p>
+      </div>
+      <div class="field">
+        <label for="f-city">{t('fCity')}</label>
+        <input id="f-city" name="city" type="text" autocomplete="address-level2" maxlength="60">
+      </div>
+    </div>
+    <div class="field">
+      <label for="f-budget">{t('fBudget')}</label>
+      <select id="f-budget" name="budget">
+        {BUDGET_VALUES.map((v) => <option value={v}>{t(`budget_${v}`)}</option>)}
+      </select>
+    </div>
+    <div class="field">
+      <label for="f-message"><span>{t('fMessage')}</span> <span aria-hidden="true">*</span></label>
+      <textarea id="f-message" name="message" rows="4" maxlength="2000" required aria-describedby="f-message-hint f-message-err"></textarea>
+      <p class="field-hint" id="f-message-hint">{t('fMessageHint')}</p>
+      <p class="field-error" id="f-message-err"></p>
+    </div>
+    <!-- Honeypot: hidden from people and assistive tech; bots tend to fill it. -->
+    <div class="hp" aria-hidden="true">
+      <label for="f-website">{t('fWebsite')}</label>
+      <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+    </div>
+    <div class="field field-check">
+      <input id="f-consent" name="consent" type="checkbox" required aria-describedby="f-consent-err">
+      <label for="f-consent">{t('fConsent')}</label>
+      <p class="field-error" id="f-consent-err"></p>
+    </div>
+    <p class="privacy-notice"><span>{t('privacyNotice')}</span> <a href={pathFor(lang, 'privacy')}>{t('privacyLink')}</a></p>
+    <button type="submit" class="btn btn-primary btn-lg btn-block" id="enquiry-submit">
+      <span class="btn-label">{t('submit')}</span>
+    </button>
+    <noscript><p class="privacy-notice">{t('formNeedsJs')}</p></noscript>
+  </form>
+  <div class="form-success" id="form-success" tabindex="-1" hidden></div>
+</div>

@@ -114,7 +114,7 @@ export const BUSINESS = [
  * permission to publish. Each entry should look like:
  * {
  *   id, client: { name, permission: true }, sponsored: true,
- *   image: '/media/work/xyz.jpg', imageAlt: {mr,hi,en},
+ *   image: 'work-xyz.jpg' (file in src/assets/media/), imageAlt: {mr,hi,en},
  *   objective: {mr,hi,en}, services: ['creative_design'], approach: {mr,hi,en},
  *   results: { mr,hi,en } | null   // only measured, client-approved results
  * }
@@ -146,7 +146,7 @@ export const PRINCIPLES = [
  */
 export const FOUNDER = {
   name: { mr: 'आयेशा सय्यद', hi: 'आयेशा सय्यद', en: 'Ayesha Sayyad' },
-  photo: '/media/founder_ayesha_sayyad.jpg',
+  photo: 'founder_ayesha_sayyad.jpg',
   role: { mr: 'संस्थापिका व मुख्य मुलाखतकार', hi: 'संस्थापिका व मुख्य इंटरव्यूअर', en: 'Founder and lead interviewer' },
   quote: {
     mr: 'लोकांशी थेट संवाद साधणे, समाजातील खऱ्या नायकांचे कार्य समोर आणणे आणि प्रामाणिक पत्रकारितेतून विश्वासाचे नाते जोडणे हेच INBrownTown चे ध्येय आहे.',
@@ -159,11 +159,11 @@ export const FOUNDER = {
     en: 'Ayesha Sayyad is a journalist and YouTuber who has previously worked with the news channels ABP Majha and TV9 Marathi. Through INBrownTown she brings interviews and stories on social, environmental, cultural and political life from Pune, Mumbai and across Maharashtra.'
   },
   gallery: [
-    { src: '/media/founder_post_4.jpg', w: 1080, h: 1920,
+    { src: 'founder_post_4.jpg', w: 1080, h: 1920,
       alt: { mr: 'पुण्यातील रस्त्यावर कॅमेऱ्यासमोर बोलणारे पाहुणे', hi: 'पुणे की सड़क पर कैमरे के सामने बात करते मेहमान', en: 'A guest speaking to camera on a city street during a field interview' } },
-    { src: '/media/founder_post_2.jpg', w: 1080, h: 1920,
+    { src: 'founder_post_2.jpg', w: 1080, h: 1920,
       alt: { mr: 'मुलाखतीदरम्यान पाहुण्यांसोबत आयेशा सय्यद', hi: 'इंटरव्यू के दौरान मेहमान के साथ आयेशा सय्यद', en: 'Ayesha Sayyad with a guest during a studio interview' } },
-    { src: '/media/founder_post_3.jpg', w: 540, h: 960,
+    { src: 'founder_post_3.jpg', w: 540, h: 960,
       alt: { mr: 'विविध कार्यक्रमांमध्ये पाहुण्यांसोबत आयेशा सय्यद', hi: 'विभिन्न कार्यक्रमों में मेहमानों के साथ आयेशा सय्यद', en: 'Ayesha Sayyad with guests at different events and shoots' } }
   ]
 };

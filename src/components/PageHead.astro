@@ -1,0 +1,13 @@
+---
+// Header band for inner pages: eyebrow, the page's single <h1>, lead.
+interface Props { eyebrow: string; title: string; lead?: string; paid?: boolean }
+const { eyebrow, title, lead, paid = false } = Astro.props;
+---
+<section class="page-head" aria-labelledby="page-title">
+  <div class="container">
+    <p class:list={['eyebrow', { 'eyebrow-paid': paid }]}>{eyebrow}</p>
+    <h1 id="page-title" class="page-title">{title}</h1>
+    {lead && <p class="page-lead">{lead}</p>}
+    <slot />
+  </div>
+</section>

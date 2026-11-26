@@ -1,6 +1,6 @@
 /**
  * Enquiry validation — shared by the Cloudflare Worker (worker/src/index.js)
- * and the legacy Vite/Vercel handler (server/enquiry-core.js).
+ * and the Astro contact form (option lists in src/components/EnquiryForm.astro).
  * Pure JavaScript: no Node or Workers APIs, so it runs in both runtimes.
  * Error values are codes; the browser localises them.
  */

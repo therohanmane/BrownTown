@@ -40,7 +40,7 @@ const meta = {};
 for (let i = 0; i < ids.length; i += 50) {
   const batch = ids.slice(i, i + 50);
   const url = new URL('https://www.googleapis.com/youtube/v3/videos');
-  url.searchParams.set('part', 'contentDetails,snippet');
+  url.searchParams.set('part', 'contentDetails,snippet,statistics');
   url.searchParams.set('id', batch.join(','));
   url.searchParams.set('key', key);
   const res = await fetch(url);
@@ -53,7 +53,9 @@ for (let i = 0; i < ids.length; i += 50) {
     meta[item.id] = {
       durationSeconds: parseIsoDuration(item.contentDetails?.duration),
       publishedAt: item.snippet?.publishedAt || null,
-      channelTitle: item.snippet?.channelTitle || null
+      channelTitle: item.snippet?.channelTitle || null,
+      // View count at sync time; used only for the newsroom's "most viewed" sort (never displayed as a claim).
+      viewCount: item.statistics?.viewCount != null ? Number(item.statistics.viewCount) : null
     };
   }
 }

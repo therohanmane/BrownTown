@@ -1,0 +1,9 @@
+---
+// Renders a string containing {handle} with the Instagram handle as a real link.
+import { useTranslations } from '../i18n/dictionary.js';
+import { SOCIAL } from '../data/site.js';
+interface Props { lang: string; k: string; class?: string }
+const { lang, k, class: cls } = Astro.props;
+const [before, after = ''] = useTranslations(lang)(k).split('{handle}');
+---
+<p class={cls}>{before}<a href={SOCIAL.instagram.url} target="_blank" rel="noopener">{SOCIAL.instagram.handle}</a>{after}</p>

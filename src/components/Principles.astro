@@ -1,0 +1,27 @@
+---
+import HandleText from './HandleText.astro';
+import { PRINCIPLES } from '../data/site.js';
+import { useTranslations, pick, num } from '../i18n/dictionary.js';
+interface Props { lang: string }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<section class="section principles" id="principles" aria-labelledby="principles-title">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow">{t('trustEyebrow')}</p>
+      <h2 id="principles-title" class="section-title">{t('trustTitle')}</h2>
+      <p class="section-lead">{t('trustLead')}</p>
+    </header>
+    <ol class="principle-list">
+      {PRINCIPLES.map((p, i) => (
+        <li class="principle">
+          <span class="principle-num" aria-hidden="true">{num(lang, i + 1).padStart(2, num(lang, 0))}</span>
+          <h3>{pick(lang, p.title)}</h3>
+          <p>{pick(lang, p.desc)}</p>
+        </li>
+      ))}
+    </ol>
+    <HandleText lang={lang} k="trustNote" class="principles-note" />
+  </div>
+</section>

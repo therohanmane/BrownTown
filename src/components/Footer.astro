@@ -1,0 +1,55 @@
+---
+import Icon from './Icon.astro';
+import Brand from './Brand.astro';
+import { NAV, pathFor } from '../i18n/routes.js';
+import { useTranslations, pick } from '../i18n/dictionary.js';
+import { SOCIAL, CONTACT } from '../data/site.js';
+
+interface Props { lang: string }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+// Only verified profiles are shown (src/data/site.js).
+const socials = [['youtube', 'YouTube', SOCIAL.youtube], ['instagram', 'Instagram', SOCIAL.instagram]].filter(([, , s]) => s.verified);
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <Brand href={pathFor(lang)} label={t('homeLabel')} invert />
+      <p class="footer-line">{t('brandLine')}</p>
+      <p>{t('footerAbout')}</p>
+    </div>
+    <nav class="footer-col" aria-labelledby="f-explore">
+      <h2 id="f-explore">{t('footerExplore')}</h2>
+      <ul>
+        {NAV.map(([id, key]) => <li><a href={pathFor(lang, id)}>{t(key)}</a></li>)}
+      </ul>
+    </nav>
+    <div class="footer-col">
+      <h2>{t('footerFollow')}</h2>
+      <ul class="social-list">
+        {socials.map(([ic, label, s]) => (
+          <li><a href={s.url} target="_blank" rel="noopener"><Icon name={ic} /><span>{label} {s.handle}</span><span class="visually-hidden"> {t('newTab')}</span></a></li>
+        ))}
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>{t('footerContact')}</h2>
+      <p>
+        {pick(lang, CONTACT.city.value)}
+        {CONTACT.email.verified && CONTACT.email.value && <><br><a href={`mailto:${CONTACT.email.value}`}>{CONTACT.email.value}</a></>}
+        {CONTACT.phone.verified && CONTACT.phone.value && <><br><a href={`tel:${CONTACT.phone.value.replace(/\s/g, '')}`}>{CONTACT.phone.value}</a></>}
+        <br>{t('footerContactBody')}
+      </p>
+      <a class="btn btn-primary btn-sm" href={pathFor(lang, 'contact')}>{t('navPartner')}</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>{t('footerCopyright', { year })}</p>
+    <ul>
+      <li><a href={pathFor(lang, 'privacy')}>{t('footerPrivacy')}</a></li>
+      <li><span>{t('footerMadeBy')}</span></li>
+      <li><a href="#top">{t('backToTop')}</a></li>
+    </ul>
+  </div>
+</footer>

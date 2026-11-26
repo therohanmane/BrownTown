@@ -1,0 +1,19 @@
+---
+// Served by Cloudflare Pages for unknown paths. Marathi first, with all three languages.
+import Base from '../layouts/Base.astro';
+import { LANGS, LANG_META, pathFor } from '../i18n/routes.js';
+import { useTranslations } from '../i18n/dictionary.js';
+const t = useTranslations('mr');
+const others = LANGS.filter((l) => l !== 'mr').map((l) => ({ l, t: useTranslations(l) }));
+---
+<Base lang="mr" page="home" title={t('meta_404_title')} description={t('notFoundBody')} noindex>
+  <section class="section container not-found">
+    <p class="eyebrow">404</p>
+    <h1 class="page-title">{t('notFoundTitle')}</h1>
+    <p class="page-lead">{t('notFoundBody')}</p>
+    <p><a class="btn btn-primary" href={pathFor('mr')}>{t('notFoundHome')}</a></p>
+    <ul class="not-found-alt">
+      {others.map(({ l, t }) => <li lang={l}><strong>{t('notFoundTitle')}.</strong> <a href={pathFor(l)}>{t('notFoundHome')} ({LANG_META[l].label})</a></li>)}
+    </ul>
+  </section>
+</Base>

@@ -1,0 +1,27 @@
+---
+/**
+ * Root URL. Sends visitors to the language they chose before (saved in
+ * localStorage by the language switcher), otherwise to Marathi (/mr/).
+ * Without JS the meta refresh goes to /mr/; links cover every case.
+ */
+import { LANGS, LANG_META, DEFAULT_LANG, pathFor } from '../i18n/routes.js';
+import { useTranslations } from '../i18n/dictionary.js';
+const site = Astro.site ? Astro.site.href.replace(/\/+$/, '') : '';
+---
+<!doctype html>
+<html lang="mr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>INBrownTown</title>
+  <meta name="robots" content="noindex, follow">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  {site && <link rel="canonical" href={`${site}${pathFor(DEFAULT_LANG)}`}>}
+  <script is:inline>(function(){var l;try{l=localStorage.getItem('inb_brand_lang');}catch(e){}location.replace('/'+(l==='hi'||l==='en'||l==='mr'?l:'mr')+'/');})();</script>
+  <meta http-equiv="refresh" content={`0; url=${pathFor(DEFAULT_LANG)}`}>
+</head>
+<body>
+  <p>{useTranslations('mr')('chooseLanguage')}:</p>
+  <ul>{LANGS.map((l) => <li><a href={pathFor(l)} hreflang={l} lang={l}>{LANG_META[l].label}</a></li>)}</ul>
+</body>
+</html>

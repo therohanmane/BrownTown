@@ -1,0 +1,50 @@
+---
+/**
+ * Founder profile. Name, photo, role, quote and biography are client-supplied
+ * (src/data/site.js); the prior-employer line awaits client confirmation
+ * (docs/CLIENT-APPROVALS.md). `compact` = home-page teaser without gallery.
+ */
+import { Picture } from 'astro:assets';
+import Icon from './Icon.astro';
+import { FOUNDER, SOCIAL } from '../data/site.js';
+import { image } from '../data/images.js';
+import { useTranslations, pick } from '../i18n/dictionary.js';
+import { pathFor } from '../i18n/routes.js';
+
+interface Props { lang: string; compact?: boolean }
+const { lang, compact = false } = Astro.props;
+const t = useTranslations(lang);
+---
+<section class="section founder" id="founder" aria-labelledby="founder-title">
+  <div class="container founder-grid">
+    <div class="founder-portrait">
+      <Picture src={image(FOUNDER.photo)} formats={['avif', 'webp']} width={320} height={320} alt={pick(lang, FOUNDER.name)} loading="lazy" />
+    </div>
+    <div class="founder-copy">
+      <p class="eyebrow">{t('founderEyebrow')}</p>
+      <h2 id="founder-title" class="section-title">{t('founderTitle')}</h2>
+      <p class="founder-name"><strong>{pick(lang, FOUNDER.name)}</strong> <span>{pick(lang, FOUNDER.role)}</span></p>
+      <blockquote class="founder-quote"><p>{pick(lang, FOUNDER.quote)}</p></blockquote>
+      {!compact && <p class="founder-bio">{pick(lang, FOUNDER.bio)}</p>}
+      <div class="founder-actions">
+        {compact && <a class="btn btn-primary" href={pathFor(lang, 'about')}><span>{t('ctaAbout')}</span><Icon name="arrow" /></a>}
+        {SOCIAL.founderInstagram.verified && (
+          <a class="btn btn-text" href={SOCIAL.founderInstagram.url} target="_blank" rel="noopener">
+            <Icon name="instagram" /><span>{t('founderConnect')}</span> <span>{SOCIAL.founderInstagram.handle}</span>
+            <span class="visually-hidden">{t('newTab')}</span>
+          </a>
+        )}
+      </div>
+    </div>
+    {!compact && (
+      <div class="founder-gallery">
+        <h3 class="gallery-title">{t('founderGallery')}</h3>
+        <ul>
+          {FOUNDER.gallery.map((img) => (
+            <li><Picture src={image(img.src)} formats={['avif', 'webp']} widths={[240, 360, 480]} sizes="(min-width: 900px) 290px, 31vw" alt={pick(lang, img.alt)} loading="lazy" /></li>
+          ))}
+        </ul>
+      </div>
+    )}
+  </div>
+</section>

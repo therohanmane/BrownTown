@@ -1,0 +1,67 @@
+---
+/**
+ * Full story catalogue, rendered at build time (works without JS and is
+ * indexable). src/scripts/catalogue.js adds category filters, title search,
+ * sorting and "show more" by toggling `hidden` — no re-rendering. Without
+ * JS every story is listed (the .js-only controls and .is-overflow rule apply
+ * only once <html> has the `js` class).
+ * Sorting by date / views appears only when verified metadata exists.
+ */
+import Icon from './Icon.astro';
+import StoryCard from './StoryCard.astro';
+import { useTranslations, num } from '../i18n/dictionary.js';
+import { CATALOGUE, CATEGORIES, CATEGORY_COUNTS, HAS_DATES, HAS_VIEWS } from '../data/catalogue.js';
+import { SOCIAL } from '../data/site.js';
+
+interface Props { lang: string }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const PAGE = 12;
+const chips = [['all', t('catAll'), CATALOGUE.length], ...CATEGORIES.filter((c) => CATEGORY_COUNTS[c]).map((c) => [c, t(`cat_${c}`), CATEGORY_COUNTS[c]])];
+const searchText = (v) => [v.title, v.gloss?.en, v.gloss?.hi].filter(Boolean).join(' ').toLowerCase();
+---
+<div class="catalogue" id="catalogue" data-page-size={PAGE}>
+  <div class="catalogue-head">
+    <h2 class="catalogue-title">{t('browseTitle')}</h2>
+    <div class="catalogue-controls js-only">
+      <label class="search-control">
+        <span class="visually-hidden">{t('searchLabel')}</span>
+        <Icon name="search" class="icon search-icon" />
+        <input type="search" id="catalogue-search" placeholder={t('searchLabel')} autocomplete="off" enterkeyhint="search" />
+      </label>
+      {(HAS_DATES || HAS_VIEWS) && (
+        <label class="sort-control">
+          <span>{t('sortLabel')}</span>
+          <select id="sort-select">
+            <option value="curated">{t('sortCurated')}</option>
+            {HAS_DATES && <option value="latest">{t('sortLatest')}</option>}
+            {HAS_VIEWS && <option value="popular">{t('sortPopular')}</option>}
+          </select>
+        </label>
+      )}
+    </div>
+    <div class="chip-group js-only" role="group" aria-label={t('filterLabel')}>
+      {chips.map(([id, label, count], i) => (
+        <button type="button" class="chip" data-filter={id} aria-pressed={i === 0 ? 'true' : 'false'}>
+          <span>{label}</span><span class="chip-count">{num(lang, count)}</span>
+        </button>
+      ))}
+    </div>
+  </div>
+  <p class="catalogue-count js-only" id="catalogue-count" aria-live="polite">{t('showingCount', { shown: num(lang, Math.min(PAGE, CATALOGUE.length)), total: num(lang, CATALOGUE.length) })}</p>
+  <ul class="video-grid" id="video-grid">
+    {CATALOGUE.map((v, i) => (
+      <li data-category={v.category} data-order={v.order} data-published={v.publishedAt ?? undefined}
+        data-views={v.viewCount ?? undefined} data-search={searchText(v)} class={i >= PAGE ? 'is-overflow' : undefined}>
+        <StoryCard v={v} lang={lang} heading="h3" />
+      </li>
+    ))}
+  </ul>
+  <p class="catalogue-empty" id="catalogue-empty" hidden>{t('noMatch')}</p>
+  <div class="catalogue-foot">
+    <button type="button" class="btn btn-outline js-only" id="show-more" hidden={CATALOGUE.length <= PAGE}>{t('showMore')}</button>
+    <a class="btn btn-text" href={SOCIAL.youtube.url} target="_blank" rel="noopener">
+      <Icon name="youtube" /><span>{t('allOnYoutube')}</span><span class="visually-hidden">{t('newTab')}</span>
+    </a>
+  </div>
+</div>

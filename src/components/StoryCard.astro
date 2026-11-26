@@ -1,0 +1,45 @@
+---
+/**
+ * One video story. Titles are shown exactly as published on YouTube (Marathi);
+ * Hindi/English pages add the reviewed gloss as a secondary line where present.
+ * The play button opens the modal player (src/scripts/modal.js); without JS the
+ * "Watch on YouTube" link still works.
+ */
+import Icon from './Icon.astro';
+import { useTranslations } from '../i18n/dictionary.js';
+import { formatDuration, formatDate } from '../data/catalogue.js';
+
+interface Props { v: any; lang: string; lead?: boolean; heading?: 'h2' | 'h3' | 'h4'; eager?: boolean }
+const { v, lang, lead = false, heading: H = 'h3', eager = false } = Astro.props;
+const t = useTranslations(lang);
+const base = `https://i.ytimg.com/vi/${v.youtubeId}`;
+const duration = formatDuration(lang, v.durationSeconds);
+const date = formatDate(lang, v.publishedAt);
+const gloss = lang !== 'mr' ? v.gloss?.[lang] : null;
+const srcset = lead
+  ? `${base}/mqdefault.jpg 320w, ${base}/hqdefault.jpg 480w, ${base}/sddefault.jpg 640w`
+  : `${base}/mqdefault.jpg 320w, ${base}/hqdefault.jpg 480w`;
+const sizes = lead ? '(min-width: 1024px) 720px, 100vw' : '(min-width: 1280px) 300px, (min-width: 768px) 45vw, 100vw';
+---
+<article class:list={['story-card', { 'story-lead': lead }]}>
+  <button type="button" class="story-media" data-play={v.youtubeId} data-title={v.title} aria-label={t('playLabel', { title: v.title })}>
+    <img src={`${base}/hqdefault.jpg`} srcset={srcset} sizes={sizes} width="480" height="270" alt=""
+      loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined}
+      data-yt-fallback={lead ? `${base}/hqdefault.jpg` : undefined} />
+    <span class="play-badge" aria-hidden="true"><Icon name="play" />{lead && <span>{t('play')}</span>}</span>
+    {duration && <span class="duration" aria-hidden="true">{duration}</span>}
+  </button>
+  <div class="story-body">
+    {lead && <p class="story-kicker">{t('leadStory')}</p>}
+    <p class="story-meta">
+      <span class="story-cat">{t(`cat_${v.category}`)}</span>
+      {duration && <span class="visually-hidden">{duration}</span>}
+      {date && <time datetime={v.publishedAt}>{date}</time>}
+    </p>
+    <H class="story-title" lang="mr">{v.title}</H>
+    {gloss && <p class="story-gloss"><span class="visually-hidden">{t('translatedTitle')}: </span>{gloss}</p>}
+    <a class="story-yt" href={`https://www.youtube.com/watch?v=${v.youtubeId}`} target="_blank" rel="noopener">
+      <Icon name="youtube" /><span>{t('onYoutube')}</span><span class="visually-hidden"> {t('newTab')}</span>
+    </a>
+  </div>
+</article>

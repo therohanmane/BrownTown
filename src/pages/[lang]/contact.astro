@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Steps from '../../components/Steps.astro';
+import HandleText from '../../components/HandleText.astro';
+import EnquiryForm from '../../components/EnquiryForm.astro';
+import { langPaths } from '../../i18n/routes.js';
+import { useTranslations, pick } from '../../i18n/dictionary.js';
+import { CONTACT, SOCIAL } from '../../data/site.js';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.params;
+const t = useTranslations(lang);
+const FORM_KEYS = [
+  'errSummary', 'err_required', 'err_invalid', 'err_phone_invalid', 'err_email_invalid', 'err_tooShort', 'err_consent',
+  'sendFailTitle', 'sendFail_network', 'sendFail_rate_limited', 'sendFail_not_configured', 'sendFail_generic',
+  'sendFail_rejected', 'sendFail_storage', 'retry', 'submit', 'sending', 'successTitle', 'successBody', 'successRef', 'successAgain'
+];
+const socials = [['youtube', 'YouTube', SOCIAL.youtube], ['instagram', 'Instagram', SOCIAL.instagram]].filter(([, , s]) => s.verified);
+---
+<Base lang={lang} page="contact" title={t('meta_contact_title')} description={t('meta_contact_desc')} clientKeys={FORM_KEYS}>
+  <section class="section partner contact-page" aria-labelledby="page-title">
+    <div class="container partner-grid">
+      <div class="partner-copy">
+        <p class="eyebrow">{t('partnerEyebrow')}</p>
+        <h1 id="page-title" class="page-title">{t('partnerTitle')}</h1>
+        <p class="section-lead">{t('partnerLead')}</p>
+        <Steps lang={lang} />
+        <HandleText lang={lang} k="editorialNote" class="editorial-note" />
+        <dl class="contact-facts">
+          <div>
+            <dt>{t('contactBaseLabel')}</dt>
+            <dd><Icon name="pin" />{pick(lang, CONTACT.city.value)}</dd>
+          </div>
+          {CONTACT.email.verified && CONTACT.email.value && <div><dt>Email</dt><dd><a href={`mailto:${CONTACT.email.value}`}>{CONTACT.email.value}</a></dd></div>}
+          {CONTACT.phone.verified && CONTACT.phone.value && <div><dt>{t('fPhone')}</dt><dd><a href={`tel:${CONTACT.phone.value.replace(/\s/g, '')}`}>{CONTACT.phone.value}</a></dd></div>}
+          <div>
+            <dt>{t('contactFollowLabel')}</dt>
+            <dd class="contact-social">
+              {socials.map(([ic, label, s]) => <a href={s.url} target="_blank" rel="noopener"><Icon name={ic} /><span>{label} {s.handle}</span><span class="visually-hidden"> {t('newTab')}</span></a>)}
+            </dd>
+          </div>
+        </dl>
+      </div>
+      <EnquiryForm lang={lang} />
+    </div>
+  </section>
+</Base>
+
+<script>
+  import '../../scripts/enquiry.js';
+</script>

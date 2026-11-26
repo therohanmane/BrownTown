@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import { langPaths, pathFor } from '../../i18n/routes.js';
+import { useTranslations } from '../../i18n/dictionary.js';
+import { PRIVACY } from '../../data/privacy.js';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.params;
+const t = useTranslations(lang);
+const doc = PRIVACY[lang];
+const updated = new Intl.DateTimeFormat(lang === 'en' ? 'en-IN' : `${lang}-IN-u-nu-deva`, { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(PRIVACY.updated));
+---
+<Base lang={lang} page="privacy" title={t('meta_privacy_title')} description={t('meta_privacy_desc')} bodyClass="doc-page">
+  <article class="section container doc">
+    <p class="eyebrow">INBrownTown</p>
+    <h1 class="page-title">{doc.title}</h1>
+    <p class="doc-status">{doc.status} {doc.updatedLabel}: <time datetime={PRIVACY.updated}>{updated}</time>.</p>
+    {doc.sections.map((s) => (
+      <>
+        <h2>{s.h}</h2>
+        {s.p?.map((p) => <p>{p}</p>)}
+        {s.list && <ul>{s.list.map((li) => <li>{li}</li>)}</ul>}
+      </>
+    ))}
+    <p><a class="btn btn-primary" href={pathFor(lang, 'contact')}>{t('ctaContact')}</a></p>
+  </article>
+</Base>
