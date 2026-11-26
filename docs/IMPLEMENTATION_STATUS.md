@@ -1,6 +1,7 @@
 # Implementation status: INBrownTown 2.0
 
 Branch: `feature/inbrowntown-2.0` (from `main` @ `999fa42`). Nothing pushed.
+Approved brief: `docs/APPROVED_BRIEF.md`. Owner approval (26 Nov 2026): run Phases 1–5 continuously, committing after each; stop before push, Cloudflare resources, paid features, DNS, production.
 
 ## Done (26 Nov 2026)
 | Area | State |
