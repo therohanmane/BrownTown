@@ -1,0 +1,76 @@
+# INBrownTown inquiry API — Cloudflare Worker configuration.
+# Nothing here is deployed automatically. See docs/DEPLOYMENT.md.
+#
+# Secrets are NEVER written in this file. Set them with:
+#   npx wrangler secret put RESEND_API_KEY --env staging
+#   npx wrangler secret put RATE_LIMIT_SALT --env staging
+# Local development reads them from worker/.dev.vars (git-ignored).
+
+name = "inbrowntown-api"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# Admin dashboard UI (static files). Served by Workers static assets, no extra cost.
+[assets]
+directory = "./public"
+not_found_handling = "none"
+
+# Retry queued email notifications every 15 minutes (Free plan allows cron triggers).
+[triggers]
+crons = ["*/15 * * * *"]
+
+[observability]
+enabled = true
+
+[vars]
+ENVIRONMENT = "development"
+ALLOWED_ORIGINS = "http://localhost:4321"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "inbrowntown-dev"
+database_id = "00000000-0000-0000-0000-000000000000"   # local only; `wrangler dev` uses a local SQLite file
+migrations_dir = "migrations"
+
+# ---------------------------------------------------------------- staging
+[env.staging]
+name = "inbrowntown-api-staging"
+
+[env.staging.vars]
+ENVIRONMENT = "staging"
+# Fill in after the Pages preview URL exists, e.g. https://staging.inbrowntown.pages.dev
+ALLOWED_ORIGINS = ""
+ACCESS_TEAM_DOMAIN = ""        # e.g. paviqlabs.cloudflareaccess.com
+ACCESS_AUD = ""                # Access application "Application Audience (AUD) Tag"
+ADMIN_EMAILS = ""              # comma-separated, must match the Access policy
+ADMIN_URL = ""
+ENQUIRY_TO_EMAIL = ""
+ENQUIRY_FROM_EMAIL = ""
+ARCHIVE_RETENTION_DAYS = "0"   # 0 = never auto-delete; client must agree a period
+
+[[env.staging.d1_databases]]
+binding = "DB"
+database_name = "inbrowntown-staging"
+database_id = "REPLACE_AFTER_wrangler_d1_create"
+migrations_dir = "migrations"
+
+# ---------------------------------------------------------------- production
+[env.production]
+name = "inbrowntown-api"
+
+[env.production.vars]
+ENVIRONMENT = "production"
+ALLOWED_ORIGINS = ""           # REQUIRED: the API refuses submissions until this is set
+ACCESS_TEAM_DOMAIN = ""
+ACCESS_AUD = ""
+ADMIN_EMAILS = ""
+ADMIN_URL = ""
+ENQUIRY_TO_EMAIL = ""
+ENQUIRY_FROM_EMAIL = ""        # must be on a domain verified in Resend
+ARCHIVE_RETENTION_DAYS = "0"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "inbrowntown-prod"
+database_id = "REPLACE_AFTER_wrangler_d1_create"
+migrations_dir = "migrations"
