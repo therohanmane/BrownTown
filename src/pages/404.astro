@@ -6,7 +6,7 @@ import { useTranslations } from '../i18n/dictionary.js';
 const t = useTranslations('mr');
 const others = LANGS.filter((l) => l !== 'mr').map((l) => ({ l, t: useTranslations(l) }));
 ---
-<Base lang="mr" page="home" title={t('meta_404_title')} description={t('notFoundBody')} noindex>
+<Base lang="mr" page="notfound" title={t('meta_404_title')} description={t('notFoundBody')} noindex>
   <section class="section container not-found">
     <p class="eyebrow">404</p>
     <h1 class="page-title">{t('notFoundTitle')}</h1>
