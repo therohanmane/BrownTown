@@ -1,5 +1,5 @@
 /* ==========================================================================
-   INBrownTown — design system
+   BrownTown — design system
    Mobile-first. Tested at 320 / 375 / 481 / 768 / 1024 / 1280 / 1440 px.
    Contrast (WCAG AA) checked for every text/background pair listed below.
    ========================================================================== */
@@ -174,15 +174,16 @@ button { cursor: pointer; }
 .header-row { display: flex; align-items: center; gap: 12px; min-height: var(--header-h); flex-wrap: wrap; }
 
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); margin-right: auto; border-radius: 6px; }
-.brand-mark {
-  display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 8px;
-  background: var(--navy); color: #fff; font-weight: 800; font-size: .85rem; letter-spacing: .02em;
-  box-shadow: inset 0 -3px 0 var(--orange);
+.brand-logo { display: block; height: 40px; width: auto; color: var(--navy); }
+.brand-invert .brand-logo { height: 46px; color: #fff; }
+/* Keep the navy BT square visible on dark backgrounds */
+.brand-invert .mk-body, :root[data-theme="dark"] .brand .mk-body { stroke: rgb(255 255 255 / .35); stroke-width: 4px; }
+:root[data-theme="dark"] .brand-logo { color: #fff; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .brand-logo { color: #fff; }
+  :root:not([data-theme="light"]) .brand .mk-body { stroke: rgb(255 255 255 / .35); stroke-width: 4px; }
 }
-.brand-word { font-weight: 700; font-size: 1.12rem; letter-spacing: -.01em; }
-.brand-word span { color: var(--accent-text); }
-.brand-invert { color: #fff; }
-.brand-invert .brand-word span { color: #f08a55; }
+@media (max-width: 380px) { .site-header .brand-logo { height: 34px; } }
 
 .primary-nav { display: none; }
 .primary-nav ul { display: flex; gap: 4px; list-style: none; }

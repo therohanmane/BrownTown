@@ -19,8 +19,8 @@ names the file to change once it is confirmed.
 
 | Item | Current state | Where |
 | --- | --- | --- |
-| **Official logo file** (SVG preferred) | Not in the repo. Site uses a text wordmark + the existing "IN" monogram. A field photo shows a "BROWN TOWN · WORD TO WORD" badge — is that the official mark? | `public/`, `src/components/Brand.astro`, JSON-LD in `src/layouts/Base.astro` |
-| **Brand name** | Site says "INBrownTown"; the YouTube channel is titled "Brown Town" (handle `@INBrownTown`). Confirm the public-facing name. | copy in `src/i18n/strings.js` |
+| **Logo** | **Decided 26 Nov 2026 by the owner:** BT mark + "BrownTown" wordmark (`docs/BRAND.md`). Client to confirm before launch. | `public/brand/`, `src/components/Brand.astro` |
+| **Brand name** | **Decided 26 Nov 2026 by the owner: "BrownTown"** (social handles unchanged: `@INBrownTown`, `@inbrowntown`). | copy in `src/i18n/*.js` |
 | Channel statistics (1.8k / 4.8k / 381 / 200+) | Hidden (`verified: null`). | `src/data/site.js` → `STATS` |
 | Instagram `@inbrowntown` and `@ayesha.sayyad` | Shown (client-supplied) but not independently verified. | `src/data/site.js` → `SOCIAL` |
 | Facebook / X accounts | Hidden. | `src/data/site.js` → `SOCIAL` |

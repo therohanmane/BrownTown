@@ -1,4 +1,4 @@
-/* INBrownTown admin — uses the site's brand tokens (navy / orange / paper). */
+/* BrownTown admin — uses the site's brand tokens (navy / orange / paper). */
 :root {
   --navy: #101827; --orange: #e0662a; --orange-ink: #a9461a; --paper: #f8f5f0; --surface: #fff;
   --line: #e3dcd0; --text: #141a24; --muted: #5b6270; --focus: #1d5fd1; --danger: #b3261e; --ok: #1e7a46;

@@ -1,5 +1,5 @@
 /**
- * INBrownTown enquiry dashboard (admin UI).
+ * BrownTown enquiry dashboard (admin UI).
  *
  * Security model: this page holds no secrets and no tokens. Cloudflare Access
  * signs the admin in (HttpOnly cookie managed by Cloudflare) and every API call

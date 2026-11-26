@@ -40,13 +40,12 @@ const BASE_KEYS = ['menuOpen', 'menuClose', 'themeToDark', 'themeToLight'];
 const i18nJson = JSON.stringify(clientStrings(lang, [...new Set([...BASE_KEYS, ...clientKeys])])).replace(/</g, '\\u003c');
 
 // Organization data: only confirmed facts (see docs/CLIENT-APPROVALS.md).
-// The YouTube channel was verified via YouTube oEmbed. No logo: the official
-// logo file has not been supplied.
+// The YouTube channel was verified via YouTube oEmbed. Logo: owner-approved BT mark (26 Nov 2026).
 const org = page === 'home' ? {
   '@context': 'https://schema.org',
   '@type': 'Organization',
-  name: 'INBrownTown',
-  ...(site ? { url: `${site}/` } : {}),
+  name: 'BrownTown',
+  ...(site ? { url: `${site}/`, logo: `${site}/brand/logo-mark-512.png` } : {}),
   founder: { '@type': 'Person', name: 'Ayesha Sayyad' },
   areaServed: 'Maharashtra, India',
   sameAs: [SOCIAL.youtube.url]
@@ -63,11 +62,12 @@ const org = page === 'home' ? {
   <meta name="theme-color" content="#101827">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   {canonical && <link rel="canonical" href={canonical}>}
   {site && !noindex && LANGS.map((l) => <link rel="alternate" hreflang={l} href={abs(pathFor(l, page))}>)}
   {site && !noindex && <link rel="alternate" hreflang="x-default" href={abs(pathFor(DEFAULT_LANG, page))}>}
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="INBrownTown">
+  <meta property="og:site_name" content="BrownTown">
   <meta property="og:title" content={title}>
   <meta property="og:description" content={description}>
   <meta property="og:locale" content={LANG_META[lang].locale}>

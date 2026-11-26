@@ -1,5 +1,5 @@
 /**
- * INBrownTown 2.0 — interface copy added or changed for the multi-page site.
+ * BrownTown 2.0 — interface copy added or changed for the multi-page site.
  *
  * CONTENT STATUS (owner instruction, 26 Nov 2026):
  *   - Marathi (mr) is the primary language and the source text.
@@ -24,52 +24,52 @@ export const STRINGS_V2 = {
 
   /* ---------- Page titles and descriptions (SEO) ---------- */
   meta_home_title: {
-    mr: 'INBrownTown — महाराष्ट्रातील खऱ्या गोष्टी, ब्रँड्ससाठी खरी पोहोच',
-    hi: 'INBrownTown — महाराष्ट्र की असली कहानियाँ, ब्रांड्स के लिए असली पहुँच',
-    en: 'INBrownTown — Real stories from Maharashtra. Real reach for brands.'
+    mr: 'BrownTown — महाराष्ट्रातील खऱ्या गोष्टी, ब्रँड्ससाठी खरी पोहोच',
+    hi: 'BrownTown — महाराष्ट्र की असली कहानियाँ, ब्रांड्स के लिए असली पहुँच',
+    en: 'BrownTown — Real stories from Maharashtra. Real reach for brands.'
   },
   meta_home_desc: {
     mr: 'पत्रकार आयेशा सय्यद यांचे महाराष्ट्र-केंद्रित कम्युनिटी मीडिया: मराठी, हिंदी व इंग्रजीतील ग्राउंड मुलाखती, समाजातील गोष्टी आणि स्थानिक व्यवसायांसाठी स्पष्टपणे नमूद केलेले प्रमोशन.',
     hi: 'पत्रकार आयेशा सय्यद का महाराष्ट्र-केंद्रित कम्युनिटी मीडिया: मराठी, हिंदी और अंग्रेज़ी में ग्राउंड इंटरव्यू, समुदाय की कहानियाँ और स्थानीय व्यवसायों के लिए साफ़ तौर पर चिह्नित प्रमोशन।',
     en: 'Maharashtra community media led by journalist Ayesha Sayyad: ground interviews and community stories in Marathi, Hindi and English, plus clearly labelled promotion for local businesses.'
   },
-  meta_about_title: { mr: 'आमच्याविषयी — INBrownTown', hi: 'हमारे बारे में — INBrownTown', en: 'About — INBrownTown' },
+  meta_about_title: { mr: 'आमच्याविषयी — BrownTown', hi: 'हमारे बारे में — BrownTown', en: 'About — BrownTown' },
   meta_about_desc: {
-    mr: 'INBrownTown आणि संस्थापिका आयेशा सय्यद यांची ओळख, आमची कव्हरेज केंद्रे आणि काम करण्याची तत्त्वे.',
-    hi: 'INBrownTown और संस्थापिका आयेशा सय्यद का परिचय, हमारे कवरेज केंद्र और काम करने के सिद्धांत।',
-    en: 'Meet INBrownTown and founder Ayesha Sayyad: where we report from and the principles we work by.'
+    mr: 'BrownTown आणि संस्थापिका आयेशा सय्यद यांची ओळख, आमची कव्हरेज केंद्रे आणि काम करण्याची तत्त्वे.',
+    hi: 'BrownTown और संस्थापिका आयेशा सय्यद का परिचय, हमारे कवरेज केंद्र और काम करने के सिद्धांत।',
+    en: 'Meet BrownTown and founder Ayesha Sayyad: where we report from and the principles we work by.'
   },
-  meta_services_title: { mr: 'सेवा — पत्रकारिता आणि व्यवसाय प्रमोशन | INBrownTown', hi: 'सेवाएँ — पत्रकारिता और व्यवसाय प्रमोशन | INBrownTown', en: 'Services — journalism and business promotion | INBrownTown' },
+  meta_services_title: { mr: 'सेवा — पत्रकारिता आणि व्यवसाय प्रमोशन | BrownTown', hi: 'सेवाएँ — पत्रकारिता और व्यवसाय प्रमोशन | BrownTown', en: 'Services — journalism and business promotion | BrownTown' },
   meta_services_desc: {
     mr: 'स्वतंत्र पत्रकारिता आणि स्थानिक व्यवसायांसाठी डिजिटल प्रमोशन, जाहिरात क्रिएटिव्ह व मीडिया भागीदारी — प्रायोजित काम नेहमी स्पष्टपणे नमूद.',
     hi: 'स्वतंत्र पत्रकारिता और स्थानीय व्यवसायों के लिए डिजिटल प्रमोशन, विज्ञापन क्रिएटिव और मीडिया साझेदारी — प्रायोजित काम हमेशा साफ़ तौर पर चिह्नित।',
     en: 'Independent journalism, plus digital promotion, advertising creatives and media partnerships for local businesses — paid work is always labelled.'
   },
-  meta_work_title: { mr: 'आमचे काम — INBrownTown', hi: 'हमारा काम — INBrownTown', en: 'Our work — INBrownTown' },
+  meta_work_title: { mr: 'आमचे काम — BrownTown', hi: 'हमारा काम — BrownTown', en: 'Our work — BrownTown' },
   meta_work_desc: {
-    mr: 'INBrownTown चे निवडक प्रमोशनल काम आणि केस स्टडीज — केवळ क्लायंटच्या परवानगीने प्रकाशित.',
-    hi: 'INBrownTown का चुनिंदा प्रमोशनल काम और केस स्टडी — केवल क्लाइंट की अनुमति से प्रकाशित।',
-    en: 'Selected promotional work and case studies from INBrownTown — published only with client permission.'
+    mr: 'BrownTown चे निवडक प्रमोशनल काम आणि केस स्टडीज — केवळ क्लायंटच्या परवानगीने प्रकाशित.',
+    hi: 'BrownTown का चुनिंदा प्रमोशनल काम और केस स्टडी — केवल क्लाइंट की अनुमति से प्रकाशित।',
+    en: 'Selected promotional work and case studies from BrownTown — published only with client permission.'
   },
-  meta_media_title: { mr: 'मीडिया व न्यूजरूम — INBrownTown', hi: 'मीडिया व न्यूज़रूम — INBrownTown', en: 'Media & newsroom — INBrownTown' },
+  meta_media_title: { mr: 'मीडिया व न्यूजरूम — BrownTown', hi: 'मीडिया व न्यूज़रूम — BrownTown', en: 'Media & newsroom — BrownTown' },
   meta_media_desc: {
-    mr: 'INBrownTown च्या YouTube चॅनेलवरील मुलाखती, ग्राउंड रिपोर्ट्स आणि समाजातील गोष्टी — विषयानुसार शोधा आणि पहा.',
-    hi: 'INBrownTown के YouTube चैनल के इंटरव्यू, ग्राउंड रिपोर्ट और समुदाय की कहानियाँ — विषय के अनुसार खोजें और देखें।',
-    en: 'Interviews, ground reports and community stories from the INBrownTown YouTube channel — browse by topic and watch.'
+    mr: 'BrownTown च्या YouTube चॅनेलवरील मुलाखती, ग्राउंड रिपोर्ट्स आणि समाजातील गोष्टी — विषयानुसार शोधा आणि पहा.',
+    hi: 'BrownTown के YouTube चैनल के इंटरव्यू, ग्राउंड रिपोर्ट और समुदाय की कहानियाँ — विषय के अनुसार खोजें और देखें।',
+    en: 'Interviews, ground reports and community stories from the BrownTown YouTube channel — browse by topic and watch.'
   },
-  meta_contact_title: { mr: 'संपर्क व व्यावसायिक चौकशी — INBrownTown', hi: 'संपर्क व व्यावसायिक पूछताछ — INBrownTown', en: 'Contact and business enquiries — INBrownTown' },
+  meta_contact_title: { mr: 'संपर्क व व्यावसायिक चौकशी — BrownTown', hi: 'संपर्क व व्यावसायिक पूछताछ — BrownTown', en: 'Contact and business enquiries — BrownTown' },
   meta_contact_desc: {
-    mr: 'प्रमोशन, क्रिएटिव्ह किंवा मीडिया भागीदारीसाठी INBrownTown टीमला चौकशी पाठवा.',
-    hi: 'प्रमोशन, क्रिएटिव या मीडिया साझेदारी के लिए INBrownTown टीम को पूछताछ भेजें।',
-    en: 'Send the INBrownTown team an enquiry about promotion, creative work or a media partnership.'
+    mr: 'प्रमोशन, क्रिएटिव्ह किंवा मीडिया भागीदारीसाठी BrownTown टीमला चौकशी पाठवा.',
+    hi: 'प्रमोशन, क्रिएटिव या मीडिया साझेदारी के लिए BrownTown टीम को पूछताछ भेजें।',
+    en: 'Send the BrownTown team an enquiry about promotion, creative work or a media partnership.'
   },
-  meta_privacy_title: { mr: 'गोपनीयता सूचना — INBrownTown', hi: 'गोपनीयता सूचना — INBrownTown', en: 'Privacy notice — INBrownTown' },
+  meta_privacy_title: { mr: 'गोपनीयता सूचना — BrownTown', hi: 'गोपनीयता सूचना — BrownTown', en: 'Privacy notice — BrownTown' },
   meta_privacy_desc: {
-    mr: 'INBrownTown वेबसाइट तुम्ही दिलेली माहिती कशी हाताळते.',
-    hi: 'INBrownTown वेबसाइट आपकी दी गई जानकारी को कैसे संभालती है।',
-    en: 'How the INBrownTown website handles the information you share with it.'
+    mr: 'BrownTown वेबसाइट तुम्ही दिलेली माहिती कशी हाताळते.',
+    hi: 'BrownTown वेबसाइट आपकी दी गई जानकारी को कैसे संभालती है।',
+    en: 'How the BrownTown website handles the information you share with it.'
   },
-  meta_404_title: { mr: 'पान सापडले नाही — INBrownTown', hi: 'पेज नहीं मिला — INBrownTown', en: 'Page not found — INBrownTown' },
+  meta_404_title: { mr: 'पान सापडले नाही — BrownTown', hi: 'पेज नहीं मिला — BrownTown', en: 'Page not found — BrownTown' },
 
   /* ---------- Home ---------- */
   homeIntroEyebrow: { mr: 'आम्ही कोण आहोत', hi: 'हम कौन हैं', en: 'Who we are' },
@@ -97,14 +97,14 @@ export const STRINGS_V2 = {
 
   /* ---------- Form (changed: enquiries are now stored on the server) ---------- */
   privacyNotice: {
-    mr: 'तुम्ही दिलेली माहिती फक्त या चौकशीला उत्तर देण्यासाठी वापरली जाते. ती INBrownTown च्या सुरक्षित सर्व्हरवर साठवली जाते, फक्त अधिकृत टीम ती पाहू शकते, आणि ती विकली किंवा इतरांना दिली जात नाही.',
-    hi: 'आपकी दी गई जानकारी केवल इस पूछताछ का जवाब देने के लिए उपयोग की जाती है। यह INBrownTown के सुरक्षित सर्वर पर रखी जाती है, केवल अधिकृत टीम इसे देख सकती है, और इसे बेचा या दूसरों को नहीं दिया जाता।',
-    en: "We use what you share only to reply to this enquiry. It is stored on INBrownTown's secure server, only the authorised team can see it, and it is never sold or shared with other businesses."
+    mr: 'तुम्ही दिलेली माहिती फक्त या चौकशीला उत्तर देण्यासाठी वापरली जाते. ती BrownTown च्या सुरक्षित सर्व्हरवर साठवली जाते, फक्त अधिकृत टीम ती पाहू शकते, आणि ती विकली किंवा इतरांना दिली जात नाही.',
+    hi: 'आपकी दी गई जानकारी केवल इस पूछताछ का जवाब देने के लिए उपयोग की जाती है। यह BrownTown के सुरक्षित सर्वर पर रखी जाती है, केवल अधिकृत टीम इसे देख सकती है, और इसे बेचा या दूसरों को नहीं दिया जाता।',
+    en: "We use what you share only to reply to this enquiry. It is stored on BrownTown's secure server, only the authorised team can see it, and it is never sold or shared with other businesses."
   }, // changed
   partnerLead: {
-    mr: 'प्रमोशन, क्रिएटिव्ह किंवा मीडिया भागीदारीसाठी तुमची माहिती पाठवा. ती सुरक्षितपणे साठवली जाते आणि INBrownTown टीम तुम्हाला उत्तर देते.',
-    hi: 'प्रमोशन, क्रिएटिव या मीडिया साझेदारी के लिए अपनी जानकारी भेजें। यह सुरक्षित रूप से रखी जाती है और INBrownTown टीम आपको जवाब देती है।',
-    en: 'Tell us about your promotion, creative or media-partnership idea. Your enquiry is stored securely and the INBrownTown team will reply.'
+    mr: 'प्रमोशन, क्रिएटिव्ह किंवा मीडिया भागीदारीसाठी तुमची माहिती पाठवा. ती सुरक्षितपणे साठवली जाते आणि BrownTown टीम तुम्हाला उत्तर देते.',
+    hi: 'प्रमोशन, क्रिएटिव या मीडिया साझेदारी के लिए अपनी जानकारी भेजें। यह सुरक्षित रूप से रखी जाती है और BrownTown टीम आपको जवाब देती है।',
+    en: 'Tell us about your promotion, creative or media-partnership idea. Your enquiry is stored securely and the BrownTown team will reply.'
   }, // changed
   formNeedsJs: { mr: 'हा फॉर्म पाठवण्यासाठी ब्राउझरमध्ये JavaScript सुरू असणे आवश्यक आहे.', hi: 'यह फ़ॉर्म भेजने के लिए ब्राउज़र में JavaScript चालू होना ज़रूरी है।', en: 'Please turn on JavaScript in your browser to send this form.' },
   successRef: { mr: 'तुमचा संदर्भ क्रमांक: {ref}', hi: 'आपकी संदर्भ संख्या: {ref}', en: 'Your reference: {ref}' },

@@ -35,8 +35,11 @@ local commit after each; stop before push, Cloudflare resources, paid features, 
 4. **Hostname plan** (recommendation): staging on `*.pages.dev` + Worker on `*.workers.dev` with Access on the whole Worker — no DNS change. Production: Option C (one `CNAME www` record at GoDaddy, admin stays on workers.dev) unless the client prefers moving DNS hosting to Cloudflare (Option B). Options explained in `DEPLOYMENT.md` §3.1.
    The earlier open question ("can Access on workers.dev exclude `/api/inquiries`?") no longer applies: the public form reaches the Worker through a service binding, so the whole Worker can sit behind Access.
 
+## Brand (26 Nov 2026)
+Name changed to **BrownTown** across the site, admin and emails; owner-approved BT logo added (header, footer, favicon, avatar, share image). See `BRAND.md`.
+
 ## Content still awaiting the client
-- `docs/CLIENT-APPROVALS.md` — logo, brand name, founder bio line, statistics, contacts, services, case studies, retention period, email sender/recipients.
+- `docs/CLIENT-APPROVALS.md` — client confirmation of the new name/logo, founder bio line, statistics, contacts, services, case studies, retention period, email sender/recipients.
 - `docs/CONTENT_REVIEW.md` — 49 new interface texts (Marathi source; Hindi/English drafts) and the privacy notice (draft in all three languages, needs legal review).
 
 ## Known limitations (documented, acceptable for this release)

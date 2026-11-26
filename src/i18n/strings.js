@@ -1,12 +1,12 @@
 /**
  * Interface strings for Marathi (default), Hindi and English.
  * Keys are referenced from index.html via data-i18n / data-i18n-attr and from
- * the UI modules via t(). Brand names (INBrownTown, YouTube, Instagram) are
+ * the UI modules via t(). Brand names (BrownTown, YouTube, Instagram) are
  * intentionally left untranslated.
  */
 export const STRINGS = {
   mr: {
-    docTitle: 'INBrownTown — महाराष्ट्रातील खऱ्या गोष्टी, ब्रँड्ससाठी खरी पोहोच',
+    docTitle: 'BrownTown — महाराष्ट्रातील खऱ्या गोष्टी, ब्रँड्ससाठी खरी पोहोच',
     skip: 'मुख्य मजकुराकडे जा',
     brandLine: 'जिथे प्रत्येक गोष्टीला आवाज मिळतो.',
     navStories: 'गोष्टी',
@@ -24,7 +24,7 @@ export const STRINGS = {
     heroEyebrow: 'कम्युनिटी मीडिया • ग्राउंड रिपोर्टिंग',
     heroTitleA: 'महाराष्ट्रातील खऱ्या गोष्टी.',
     heroTitleB: 'ब्रँड्ससाठी खरी पोहोच.',
-    heroLead: 'INBrownTown हे पत्रकार आयेशा सय्यद यांच्या नेतृत्वाखालील महाराष्ट्र-केंद्रित कम्युनिटी मीडिया नेटवर्क आहे. आम्ही मराठी, हिंदी आणि इंग्रजीत ग्राउंड मुलाखती व समाजातील गोष्टी चित्रित करतो — आणि स्पष्टपणे ‘प्रायोजित’ म्हणून नमूद केलेल्या प्रमोशनद्वारे स्थानिक व्यवसायांना ओळख मिळवून देतो.',
+    heroLead: 'BrownTown हे पत्रकार आयेशा सय्यद यांच्या नेतृत्वाखालील महाराष्ट्र-केंद्रित कम्युनिटी मीडिया नेटवर्क आहे. आम्ही मराठी, हिंदी आणि इंग्रजीत ग्राउंड मुलाखती व समाजातील गोष्टी चित्रित करतो — आणि स्पष्टपणे ‘प्रायोजित’ म्हणून नमूद केलेल्या प्रमोशनद्वारे स्थानिक व्यवसायांना ओळख मिळवून देतो.',
     ctaWatch: 'आमच्या गोष्टी पहा',
     ctaPromote: 'तुमच्या व्यवसायाचे प्रमोशन करा',
     proofStories: 'निवडक व्हिडिओ गोष्टी',
@@ -102,18 +102,18 @@ export const STRINGS = {
     workResults: 'निकाल',
 
     founderEyebrow: 'संस्थापिका',
-    founderTitle: 'INBrownTown मागचा आवाज',
+    founderTitle: 'BrownTown मागचा आवाज',
     founderConnect: 'Instagram वर फॉलो करा',
     founderGallery: 'फिल्डवरून',
 
     trustEyebrow: 'आम्ही कसे काम करतो',
     trustTitle: 'आमची तत्त्वे',
-    trustLead: 'ही तत्त्वे INBrownTown कोणत्या पद्धतीने काम करू इच्छिते ते सांगतात.',
+    trustLead: 'ही तत्त्वे BrownTown कोणत्या पद्धतीने काम करू इच्छिते ते सांगतात.',
     trustNote: 'औपचारिक संपादकीय व दुरुस्ती धोरण तयार होत आहे. एखादी चूक दिसल्यास Instagram वर {handle} ला कळवा.',
 
     partnerEyebrow: 'व्यवसायांसाठी',
     partnerTitle: 'चला, तुमच्या व्यवसायाची गोष्ट सांगूया',
-    partnerLead: 'प्रमोशन, क्रिएटिव्ह किंवा मीडिया भागीदारीसाठी तुमची माहिती पाठवा. ही माहिती थेट INBrownTown टीमकडे जाते.',
+    partnerLead: 'प्रमोशन, क्रिएटिव्ह किंवा मीडिया भागीदारीसाठी तुमची माहिती पाठवा. ही माहिती थेट BrownTown टीमकडे जाते.',
     step1Title: 'तुमच्याविषयी सांगा',
     step1Body: 'तुमचा व्यवसाय, उद्दिष्ट आणि मोहिमेची कल्पना.',
     step2Title: 'योग्य सेवेवर चर्चा',
@@ -147,9 +147,9 @@ export const STRINGS = {
     budget_not_sure: 'अजून ठरवले नाही',
     fMessage: 'तुमच्या व्यवसायाविषयी आणि मोहिमेविषयी सांगा',
     fMessageHint: 'किमान २० अक्षरे',
-    fConsent: 'या चौकशीसंदर्भात INBrownTown ने माझ्याशी संपर्क साधावा याला मी संमती देतो/देते.',
+    fConsent: 'या चौकशीसंदर्भात BrownTown ने माझ्याशी संपर्क साधावा याला मी संमती देतो/देते.',
     fWebsite: 'वेबसाइट (हे रिकामे ठेवा)',
-    privacyNotice: 'तुम्ही दिलेली माहिती फक्त या चौकशीला उत्तर देण्यासाठी वापरली जाते, थेट INBrownTown टीमकडे पाठवली जाते आणि विकली किंवा इतरांना दिली जात नाही. या ब्राउझरमध्ये ती साठवली जात नाही.',
+    privacyNotice: 'तुम्ही दिलेली माहिती फक्त या चौकशीला उत्तर देण्यासाठी वापरली जाते, थेट BrownTown टीमकडे पाठवली जाते आणि विकली किंवा इतरांना दिली जात नाही. या ब्राउझरमध्ये ती साठवली जात नाही.',
     privacyLink: 'गोपनीयता सूचना वाचा',
     submit: 'चौकशी पाठवा',
     sending: 'पाठवत आहोत…',
@@ -168,7 +168,7 @@ export const STRINGS = {
     sendFail_rejected: 'चौकशी स्वीकारली गेली नाही. कृपया पेज रीलोड करून पुन्हा प्रयत्न करा.',
     retry: 'पुन्हा प्रयत्न करा',
     successTitle: 'तुमची चौकशी मिळाली',
-    successBody: 'धन्यवाद, {name}. INBrownTown टीमला तुमची चौकशी मिळाली आहे आणि ते तुम्ही दिलेल्या संपर्कावर उत्तर देतील.',
+    successBody: 'धन्यवाद, {name}. BrownTown टीमला तुमची चौकशी मिळाली आहे आणि ते तुम्ही दिलेल्या संपर्कावर उत्तर देतील.',
     successAgain: 'आणखी एक चौकशी पाठवा',
 
     footerAbout: 'महाराष्ट्रातील खऱ्या गोष्टी आणि स्थानिक व्यवसायांसाठी स्पष्टपणे नमूद केलेले प्रमोशन — एकाच कम्युनिटी मीडिया मंचावर.',
@@ -177,7 +177,7 @@ export const STRINGS = {
     footerContact: 'संपर्क',
     footerContactBody: 'व्यावसायिक चौकशीसाठी भागीदारी फॉर्म वापरा.',
     footerPrivacy: 'गोपनीयता सूचना',
-    footerCopyright: '© {year} INBrownTown. सर्व हक्क राखीव.',
+    footerCopyright: '© {year} BrownTown. सर्व हक्क राखीव.',
     footerMadeBy: 'वेबसाइट: PaviqLabs',
     backToTop: 'वर जा',
     newTab: '(नवीन टॅबमध्ये उघडते)',
@@ -185,7 +185,7 @@ export const STRINGS = {
   },
 
   hi: {
-    docTitle: 'INBrownTown — महाराष्ट्र की सच्ची कहानियाँ, ब्रांड्स के लिए असली पहुँच',
+    docTitle: 'BrownTown — महाराष्ट्र की सच्ची कहानियाँ, ब्रांड्स के लिए असली पहुँच',
     skip: 'मुख्य सामग्री पर जाएँ',
     brandLine: 'जहाँ हर कहानी को आवाज़ मिलती है।',
     navStories: 'कहानियाँ',
@@ -203,7 +203,7 @@ export const STRINGS = {
     heroEyebrow: 'कम्युनिटी मीडिया • ग्राउंड रिपोर्टिंग',
     heroTitleA: 'महाराष्ट्र की सच्ची कहानियाँ।',
     heroTitleB: 'ब्रांड्स के लिए असली पहुँच।',
-    heroLead: 'INBrownTown पत्रकार आयेशा सय्यद के नेतृत्व में महाराष्ट्र-केंद्रित कम्युनिटी मीडिया नेटवर्क है। हम मराठी, हिंदी और अंग्रेज़ी में ज़मीनी इंटरव्यू और समुदाय की कहानियाँ फ़िल्माते हैं — और साफ़ तौर पर ‘प्रायोजित’ चिह्नित प्रमोशन के ज़रिए स्थानीय व्यवसायों को पहचान दिलाते हैं।',
+    heroLead: 'BrownTown पत्रकार आयेशा सय्यद के नेतृत्व में महाराष्ट्र-केंद्रित कम्युनिटी मीडिया नेटवर्क है। हम मराठी, हिंदी और अंग्रेज़ी में ज़मीनी इंटरव्यू और समुदाय की कहानियाँ फ़िल्माते हैं — और साफ़ तौर पर ‘प्रायोजित’ चिह्नित प्रमोशन के ज़रिए स्थानीय व्यवसायों को पहचान दिलाते हैं।',
     ctaWatch: 'हमारी कहानियाँ देखें',
     ctaPromote: 'अपने व्यवसाय का प्रचार करें',
     proofStories: 'चुनी हुई वीडियो कहानियाँ',
@@ -281,18 +281,18 @@ export const STRINGS = {
     workResults: 'नतीजे',
 
     founderEyebrow: 'संस्थापिका',
-    founderTitle: 'INBrownTown के पीछे की आवाज़',
+    founderTitle: 'BrownTown के पीछे की आवाज़',
     founderConnect: 'Instagram पर फ़ॉलो करें',
     founderGallery: 'फ़ील्ड से',
 
     trustEyebrow: 'हम कैसे काम करते हैं',
     trustTitle: 'हमारे सिद्धांत',
-    trustLead: 'ये सिद्धांत बताते हैं कि INBrownTown किस तरह काम करना चाहता है।',
+    trustLead: 'ये सिद्धांत बताते हैं कि BrownTown किस तरह काम करना चाहता है।',
     trustNote: 'औपचारिक संपादकीय और सुधार नीति तैयार की जा रही है। कोई ग़लती दिखे तो Instagram पर {handle} को बताएँ।',
 
     partnerEyebrow: 'व्यवसायों के लिए',
     partnerTitle: 'आइए, आपके व्यवसाय की कहानी कहें',
-    partnerLead: 'प्रमोशन, क्रिएटिव या मीडिया साझेदारी के लिए अपनी जानकारी भेजें। यह सीधे INBrownTown टीम तक पहुँचती है।',
+    partnerLead: 'प्रमोशन, क्रिएटिव या मीडिया साझेदारी के लिए अपनी जानकारी भेजें। यह सीधे BrownTown टीम तक पहुँचती है।',
     step1Title: 'अपने बारे में बताएँ',
     step1Body: 'आपका व्यवसाय, लक्ष्य और अभियान का विचार।',
     step2Title: 'सही सेवा पर चर्चा',
@@ -326,9 +326,9 @@ export const STRINGS = {
     budget_not_sure: 'अभी तय नहीं',
     fMessage: 'अपने व्यवसाय और अभियान के बारे में बताएँ',
     fMessageHint: 'कम से कम २० अक्षर',
-    fConsent: 'मैं सहमति देता/देती हूँ कि INBrownTown इस पूछताछ के बारे में मुझसे संपर्क करे।',
+    fConsent: 'मैं सहमति देता/देती हूँ कि BrownTown इस पूछताछ के बारे में मुझसे संपर्क करे।',
     fWebsite: 'वेबसाइट (इसे ख़ाली छोड़ें)',
-    privacyNotice: 'आपकी दी हुई जानकारी केवल इस पूछताछ का जवाब देने के लिए इस्तेमाल होती है, सीधे INBrownTown टीम को भेजी जाती है, और बेची या किसी और को नहीं दी जाती। यह इस ब्राउज़र में सेव नहीं होती।',
+    privacyNotice: 'आपकी दी हुई जानकारी केवल इस पूछताछ का जवाब देने के लिए इस्तेमाल होती है, सीधे BrownTown टीम को भेजी जाती है, और बेची या किसी और को नहीं दी जाती। यह इस ब्राउज़र में सेव नहीं होती।',
     privacyLink: 'गोपनीयता सूचना पढ़ें',
     submit: 'पूछताछ भेजें',
     sending: 'भेज रहे हैं…',
@@ -347,7 +347,7 @@ export const STRINGS = {
     sendFail_rejected: 'पूछताछ स्वीकार नहीं हुई। कृपया पेज रीलोड करके फिर कोशिश करें।',
     retry: 'फिर से कोशिश करें',
     successTitle: 'आपकी पूछताछ मिल गई',
-    successBody: 'धन्यवाद, {name}। INBrownTown टीम को आपकी पूछताछ मिल गई है और वे आपके दिए गए संपर्क पर जवाब देंगे।',
+    successBody: 'धन्यवाद, {name}। BrownTown टीम को आपकी पूछताछ मिल गई है और वे आपके दिए गए संपर्क पर जवाब देंगे।',
     successAgain: 'एक और पूछताछ भेजें',
 
     footerAbout: 'महाराष्ट्र की सच्ची कहानियाँ और स्थानीय व्यवसायों के लिए साफ़ तौर पर चिह्नित प्रमोशन — एक ही कम्युनिटी मीडिया मंच पर।',
@@ -356,7 +356,7 @@ export const STRINGS = {
     footerContact: 'संपर्क',
     footerContactBody: 'व्यावसायिक पूछताछ के लिए साझेदारी फ़ॉर्म का उपयोग करें।',
     footerPrivacy: 'गोपनीयता सूचना',
-    footerCopyright: '© {year} INBrownTown. सर्वाधिकार सुरक्षित।',
+    footerCopyright: '© {year} BrownTown. सर्वाधिकार सुरक्षित।',
     footerMadeBy: 'वेबसाइट: PaviqLabs',
     backToTop: 'ऊपर जाएँ',
     newTab: '(नए टैब में खुलता है)',
@@ -364,7 +364,7 @@ export const STRINGS = {
   },
 
   en: {
-    docTitle: 'INBrownTown — Real stories from Maharashtra. Real reach for brands.',
+    docTitle: 'BrownTown — Real stories from Maharashtra. Real reach for brands.',
     skip: 'Skip to main content',
     brandLine: 'Where every story has a voice.',
     navStories: 'Stories',
@@ -382,7 +382,7 @@ export const STRINGS = {
     heroEyebrow: 'Community media • Ground reporting',
     heroTitleA: 'Real stories from Maharashtra.',
     heroTitleB: 'Real reach for brands.',
-    heroLead: 'INBrownTown is a Maharashtra-focused community media network led by journalist Ayesha Sayyad. We film ground-level interviews and community stories in Marathi, Hindi and English — and help local businesses get seen through promotion that is always clearly labelled.',
+    heroLead: 'BrownTown is a Maharashtra-focused community media network led by journalist Ayesha Sayyad. We film ground-level interviews and community stories in Marathi, Hindi and English — and help local businesses get seen through promotion that is always clearly labelled.',
     ctaWatch: 'Watch our stories',
     ctaPromote: 'Promote your business',
     proofStories: 'featured video stories',
@@ -430,7 +430,7 @@ export const STRINGS = {
     coverageNote: 'City positions are plotted from latitude and longitude. This is a diagram, not a boundary map.',
     coverageFigure: 'Diagram showing the relative positions of six coverage hubs in Maharashtra',
 
-    servicesEyebrow: 'What INBrownTown does',
+    servicesEyebrow: 'What BrownTown does',
     servicesTitle: 'One platform, two clear roles',
     servicesLead: 'Independent journalism and paid promotion are kept separate. Sponsored work is always labelled as a paid partnership.',
     journalismTitle: 'Journalism and community',
@@ -460,18 +460,18 @@ export const STRINGS = {
     workResults: 'Results',
 
     founderEyebrow: 'Founder',
-    founderTitle: 'The voice behind INBrownTown',
+    founderTitle: 'The voice behind BrownTown',
     founderConnect: 'Follow on Instagram',
     founderGallery: 'From the field',
 
     trustEyebrow: 'How we work',
     trustTitle: 'Our principles',
-    trustLead: 'These principles describe how INBrownTown aims to work.',
+    trustLead: 'These principles describe how BrownTown aims to work.',
     trustNote: 'A formal editorial and corrections policy is being prepared. If you spot an error, tell us on Instagram at {handle}.',
 
     partnerEyebrow: 'For businesses',
     partnerTitle: 'Let’s tell your business’s story',
-    partnerLead: 'Send us your details for promotion, creatives or a media partnership. Your enquiry goes straight to the INBrownTown team.',
+    partnerLead: 'Send us your details for promotion, creatives or a media partnership. Your enquiry goes straight to the BrownTown team.',
     step1Title: 'Tell us about you',
     step1Body: 'Your business, your goal and your campaign idea.',
     step2Title: 'Discuss the right service',
@@ -505,9 +505,9 @@ export const STRINGS = {
     budget_not_sure: 'Not decided yet',
     fMessage: 'Tell us about your business and campaign',
     fMessageHint: 'At least 20 characters',
-    fConsent: 'I agree that INBrownTown may contact me about this enquiry.',
+    fConsent: 'I agree that BrownTown may contact me about this enquiry.',
     fWebsite: 'Website (leave this empty)',
-    privacyNotice: 'We use these details only to reply to this enquiry. They are sent directly to the INBrownTown team, never sold or shared, and not stored in this browser.',
+    privacyNotice: 'We use these details only to reply to this enquiry. They are sent directly to the BrownTown team, never sold or shared, and not stored in this browser.',
     privacyLink: 'Read the privacy notice',
     submit: 'Send enquiry',
     sending: 'Sending…',
@@ -526,7 +526,7 @@ export const STRINGS = {
     sendFail_rejected: 'The enquiry was not accepted. Please reload the page and try again.',
     retry: 'Try again',
     successTitle: 'We’ve received your enquiry',
-    successBody: 'Thank you, {name}. The INBrownTown team has received your enquiry and will reply using the contact details you gave.',
+    successBody: 'Thank you, {name}. The BrownTown team has received your enquiry and will reply using the contact details you gave.',
     successAgain: 'Send another enquiry',
 
     footerAbout: 'Real stories from Maharashtra, and clearly labelled promotion for local businesses — on one community media platform.',
@@ -535,7 +535,7 @@ export const STRINGS = {
     footerContact: 'Contact',
     footerContactBody: 'For business enquiries, please use the partnership form.',
     footerPrivacy: 'Privacy notice',
-    footerCopyright: '© {year} INBrownTown. All rights reserved.',
+    footerCopyright: '© {year} BrownTown. All rights reserved.',
     footerMadeBy: 'Website by PaviqLabs',
     backToTop: 'Back to top',
     newTab: '(opens in a new tab)',

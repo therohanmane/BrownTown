@@ -1,6 +1,6 @@
-# INBrownTown — website (2.0)
+# BrownTown — website (2.0)
 
-Official website of **INBrownTown** — *Real Stories. Real Reach.* — a Maharashtra community
+Official website of **BrownTown** — *Real Stories. Real Reach.* — a Maharashtra community
 media network led by journalist Ayesha Sayyad: ground interviews and community stories in
 Marathi, Hindi and English, plus clearly labelled promotion for local businesses.
 Built and maintained by PaviqLabs.
@@ -76,6 +76,7 @@ docs/                    see below
 | `docs/API_DOCUMENTATION.md`, `docs/DATABASE_SCHEMA.md` | API and D1 reference |
 | `docs/SECURITY.md`, `docs/ENVIRONMENT_VARIABLES.md` | Security model, configuration |
 | `docs/TESTING.md`, `docs/PERFORMANCE.md` | Test commands and recorded results |
+| `docs/BRAND.md` | Logo files, colours, usage rules |
 | `docs/CLIENT-APPROVALS.md`, `docs/CONTENT_REVIEW.md` | Items the client must confirm before launch |
 | `docs/APPROVED_BRIEF.md`, `docs/PROJECT_AUDIT.md` | Approved scope and the Phase 0 audit |
 

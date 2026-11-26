@@ -1,5 +1,5 @@
 /**
- * INBrownTown inquiry API — Cloudflare Worker.
+ * BrownTown inquiry API — Cloudflare Worker.
  *
  * Public:  POST /api/inquiries            save an enquiry (D1), then notify by email
  *          GET  /api/health               liveness + D1 check

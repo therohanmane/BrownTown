@@ -12,7 +12,7 @@ const updated = new Intl.DateTimeFormat(lang === 'en' ? 'en-IN' : `${lang}-IN-u-
 ---
 <Base lang={lang} page="privacy" title={t('meta_privacy_title')} description={t('meta_privacy_desc')} bodyClass="doc-page">
   <article class="section container doc">
-    <p class="eyebrow">INBrownTown</p>
+    <p class="eyebrow">BrownTown</p>
     <h1 class="page-title">{doc.title}</h1>
     <p class="doc-status">{doc.status} {doc.updatedLabel}: <time datetime={PRIVACY.updated}>{updated}</time>.</p>
     {doc.sections.map((s) => (

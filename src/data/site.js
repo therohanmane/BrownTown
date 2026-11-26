@@ -1,5 +1,5 @@
 /**
- * INBrownTown — site content and configuration.
+ * BrownTown — site content and configuration.
  *
  * Content integrity rules for this file:
  *  - Anything marked `verified: false` is NOT rendered until the client
@@ -149,14 +149,14 @@ export const FOUNDER = {
   photo: 'founder_ayesha_sayyad.jpg',
   role: { mr: 'संस्थापिका व मुख्य मुलाखतकार', hi: 'संस्थापिका व मुख्य इंटरव्यूअर', en: 'Founder and lead interviewer' },
   quote: {
-    mr: 'लोकांशी थेट संवाद साधणे, समाजातील खऱ्या नायकांचे कार्य समोर आणणे आणि प्रामाणिक पत्रकारितेतून विश्वासाचे नाते जोडणे हेच INBrownTown चे ध्येय आहे.',
-    hi: 'ज़मीन से जुड़कर असली कहानियाँ सामने लाना, समाज के नायकों को मंच देना और ईमानदार पत्रकारिता से भरोसा क़ायम रखना ही INBrownTown का ध्येय है।',
+    mr: 'लोकांशी थेट संवाद साधणे, समाजातील खऱ्या नायकांचे कार्य समोर आणणे आणि प्रामाणिक पत्रकारितेतून विश्वासाचे नाते जोडणे हेच BrownTown चे ध्येय आहे.',
+    hi: 'ज़मीन से जुड़कर असली कहानियाँ सामने लाना, समाज के नायकों को मंच देना और ईमानदार पत्रकारिता से भरोसा क़ायम रखना ही BrownTown का ध्येय है।',
     en: 'Our aim is simple: talk to people directly, bring the work of everyday heroes into view, and build trust through honest journalism.'
   },
   bio: {
-    mr: 'आयेशा सय्यद या पत्रकार आणि युट्यूबर असून त्यांनी यापूर्वी ABP माझा आणि TV9 मराठी या वृत्तवाहिन्यांमध्ये काम केले आहे. INBrownTown च्या माध्यमातून त्या पुणे, मुंबई व महाराष्ट्रातील सामाजिक, पर्यावरण, सांस्कृतिक आणि राजकीय विषयांवरील मुलाखती व गोष्टी लोकांपर्यंत पोहोचवतात.',
-    hi: 'आयेशा सय्यद पत्रकार और यूट्यूबर हैं, जो पहले ABP माझा और TV9 मराठी के साथ काम कर चुकी हैं। INBrownTown के ज़रिए वे पुणे, मुंबई और महाराष्ट्र से सामाजिक, पर्यावरण, सांस्कृतिक और राजनीतिक विषयों पर इंटरव्यू और कहानियाँ सामने लाती हैं।',
-    en: 'Ayesha Sayyad is a journalist and YouTuber who has previously worked with the news channels ABP Majha and TV9 Marathi. Through INBrownTown she brings interviews and stories on social, environmental, cultural and political life from Pune, Mumbai and across Maharashtra.'
+    mr: 'आयेशा सय्यद या पत्रकार आणि युट्यूबर असून त्यांनी यापूर्वी ABP माझा आणि TV9 मराठी या वृत्तवाहिन्यांमध्ये काम केले आहे. BrownTown च्या माध्यमातून त्या पुणे, मुंबई व महाराष्ट्रातील सामाजिक, पर्यावरण, सांस्कृतिक आणि राजकीय विषयांवरील मुलाखती व गोष्टी लोकांपर्यंत पोहोचवतात.',
+    hi: 'आयेशा सय्यद पत्रकार और यूट्यूबर हैं, जो पहले ABP माझा और TV9 मराठी के साथ काम कर चुकी हैं। BrownTown के ज़रिए वे पुणे, मुंबई और महाराष्ट्र से सामाजिक, पर्यावरण, सांस्कृतिक और राजनीतिक विषयों पर इंटरव्यू और कहानियाँ सामने लाती हैं।',
+    en: 'Ayesha Sayyad is a journalist and YouTuber who has previously worked with the news channels ABP Majha and TV9 Marathi. Through BrownTown she brings interviews and stories on social, environmental, cultural and political life from Pune, Mumbai and across Maharashtra.'
   },
   gallery: [
     { src: 'founder_post_4.jpg', w: 1080, h: 1920,

@@ -30,7 +30,7 @@ export function buildEmail(inq, env) {
     reply_to: inq.email || undefined,
     subject: `New enquiry: ${inq.business} (${inq.service})`,
     text: [
-      'New business enquiry — INBrownTown website', '',
+      'New business enquiry — BrownTown website', '',
       ...rows.map(([k, v]) => `${k.padEnd(10)} ${v}`), '', 'Message:', inq.message,
       ...(adminLink ? ['', `Open in dashboard: ${adminLink}`] : [])
     ].join('\n'),

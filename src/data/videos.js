@@ -1,5 +1,5 @@
 /**
- * INBrownTown video catalogue.
+ * BrownTown video catalogue.
  *
  * - youtubeId + title: verified against YouTube oEmbed (channel "Brown Town",
  *   https://www.youtube.com/@INBrownTown) on 2026-10-24. Titles are the
