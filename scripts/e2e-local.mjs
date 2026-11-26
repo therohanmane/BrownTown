@@ -12,10 +12,12 @@
  */
 import { spawn, execFileSync } from 'node:child_process';
 import { rmSync, existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 
-const ROOT = new URL('..', import.meta.url).pathname;
+// fileURLToPath (not .pathname) so the path is valid on Windows too (C:\…).
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const STATE = `${ROOT}.wrangler/e2e-state`;
 const WRANGLER = `${ROOT}node_modules/wrangler/bin/wrangler.js`;
 const SITE = 'http://localhost:8798';
